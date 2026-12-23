@@ -1252,35 +1252,164 @@ body.onboarding-open .action-dock { position: static; }
 /* 모바일 자동 확대 방지: 입력 폰트 16px */
 input, select, textarea { font-size: 16px; }
 
+/* v27 모바일 시인성: 접히는 헤더, 고양이 무대 우선, 작은 결과 배너 */
+.hud-bar { display: block; padding: 8px 12px; }
+.hud-compact { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hud-compact .brand { flex: 1 1 auto; min-width: 0; }
+.hud-collapsed .subtitle { display: none; }
+.hud-balance { flex: 0 0 auto; max-width: 150px; padding: 4px 12px 5px; }
+.hud-toggle { flex: none; min-width: 42px; font-size: 16px; line-height: 1; }
+.hud-expanded {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(30,42,74,.35);
+}
+.hud-collapsed .hud-expanded { display: none; }
+.hud-mycat { flex: 0 1 200px; }
+.hud-expanded .hud-tools { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.alpha-safety { margin-top: 10px; padding: 7px 12px; font-size: 12px; line-height: 1.45; }
+html[lang="ko"] .safety-en { display: none; }
+html:not([lang="ko"]) .safety-ko { display: none; }
+/* 무대: 이름표는 작게, 고양이는 크게·중앙, 정보는 무대 아래 */
+.item-nameplate { top: 10px; width: min(96%, 560px); }
+.sword-name { font-size: clamp(17px, 4.6vw, 24px); padding: 6px 22px 7px; }
+.cat-title { margin-top: 5px; font-size: 13px; padding: 1px 12px; }
+.cat-hero { margin-top: 64px; margin-bottom: 34px; }
+.cat-hero svg { width: clamp(250px, 64vw, 340px); }
+.cat-meta { margin-top: 10px; text-align: center; }
+.cat-meta:empty { display: none; }
+.cat-meta .sword-meta { margin-top: 0; }
+/* 결과 배너: 무대 하단 작은 pill, 얼굴을 가리지 않음 */
+.forge-result {
+  bottom: 10px; max-width: 92%; pointer-events: auto; cursor: pointer;
+  font-size: 13.5px; font-weight: 800; padding: 6px 16px; line-height: 1.35;
+  opacity: 0; transition: opacity .25s ease;
+}
+.forge-result.show { opacity: 1; }
+.forge-result:empty { display: none; }
+@media (max-width: 720px) {
+  .hud-bar { padding: 7px 9px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-mark svg { width: 25px; height: 25px; }
+  .brand h1 { font-size: 15.5px; }
+  .hud-balance { max-width: 118px; padding: 3px 8px 4px; }
+  .hud-balance .resource-label { font-size: 9px; }
+  .hud-compact .noti-btn { padding: 7px 9px; font-size: 12px; }
+  .guide-steps { margin-bottom: 10px; }
+  .cat-stage { min-height: 372px; }
+  .cat-hero { margin-top: 58px; margin-bottom: 36px; }
+  .cat-hero svg { width: min(66vw, 262px); }
+  .forge-result { bottom: 9px; font-size: 13px; padding: 6px 14px; max-width: 94%; }
+  .forge-actions .btn { min-height: 46px; font-size: 12.5px; }
+  .forge-actions .btn:disabled { opacity: .55; }
+  .alpha-safety { font-size: 11.5px; padding: 6px 10px; }
+}
+/* v27 헤더 순서·줄바꿈 고정 (옛 모바일 order 규칙 무효화) */
+.hud-compact > * { order: 0 !important; }
+.hud-compact .brand { min-width: 0; overflow: hidden; }
+.hud-compact .brand-text { min-width: 0; }
+.hud-compact .brand h1 { overflow: hidden; text-overflow: ellipsis; }
+.hud-compact .noti-btn { flex: none; white-space: nowrap; word-break: keep-all; }
+.hud-expanded .hud-tools { width: auto; }
+@media (max-width: 720px) {
+  .hud-compact { gap: 7px; }
+  .hud-balance { max-width: 104px; }
+  .hud-balance strong { font-size: 12px; }
+  .brand h1 { font-size: 14.5px; }
+}
+
+/* v27 거래 토스트: 화면 하단 작은 pill, 고양이 얼굴을 가리지 않음 */
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px); z-index: 80;
+  max-width: min(92vw, 440px); padding: 9px 18px; text-align: center;
+  font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--ink);
+  background: var(--card); border: 2px solid var(--ink);
+  border-radius: 999px; box-shadow: 3px 4px 0 rgba(30,42,74,.28);
+  opacity: 0; pointer-events: none; cursor: pointer;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.noti-row .btn { flex: none; }
+
+/* v27 단순화: 탭 3개, 부가 기능은 더보기 안으로 */
+.game-tabs-3 { grid-template-columns: repeat(3, 1fr); }
+.more-actions { margin-top: 12px; text-align: center; }
+.more-actions summary {
+  display: inline-block; padding: 7px 20px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 800; color: var(--ink-soft);
+  background: var(--paper); border: 1.5px dashed rgba(30,42,74,.5); border-radius: 999px;
+}
+.more-actions summary::-webkit-details-marker { display: none; }
+.more-actions .utility-row { margin-top: 10px; }
+
+/* v27 헤더 제목·알림 행 다듬기 */
+@media (max-width: 720px) {
+  .brand h1 { font-size: 13.5px; }
+  .brand-ko { display: none; }
+}
+.noti-row { display: flex; align-items: flex-start; gap: 8px; }
+.noti-main { flex: 1 1 auto; min-width: 0; }
+.noti-row .btn { min-height: 0; padding: 6px 12px; font-size: 12px; border-radius: 999px; }
+.noti-type { flex: none; margin-top: 2px; }
+
+/* v28 감정 멘트: 무대 아래 말풍선, 얼굴을 가리지 않음 */
+.cat-voice {
+  position: relative; max-width: min(94%, 520px); margin: 10px auto 0;
+  padding: 8px 16px; text-align: center; cursor: pointer;
+  font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink);
+  background: var(--paper); border: 2px solid var(--ink);
+  border-radius: 18px; box-shadow: 3px 4px 0 rgba(30,42,74,.22);
+  word-break: keep-all;
+}
+.cat-voice::before {
+  content: ""; position: absolute; top: -9px; left: 50%;
+  width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+  background: var(--paper); border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+}
+.cat-voice[hidden] { display: none; }
+.profile-voice, .reveal-voice {
+  margin: 0 0 12px; padding: 9px 14px; text-align: center;
+  font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink);
+  background: var(--mint-soft); border: 1.5px dashed rgba(30,42,74,.45);
+  border-radius: 14px; word-break: keep-all;
+}
+@media (max-width: 720px) {
+  .cat-voice { font-size: 13.5px; padding: 7px 13px; }
+}
+
 </style>
 </head>
 <body>
 <div class="game-shell">
 
   <!-- 상단 HUD: 자원 바 -->
-  <header class="hud-bar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 20 L10 6 L22 13 M36 20 L38 6 L26 13" fill="#f2cd7e" stroke="#5b3418" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="14" fill="#f7e3c0" stroke="#5b3418" stroke-width="2.4"/><circle cx="19" cy="26" r="2" fill="#2a1d2e"/><circle cx="29" cy="26" r="2" fill="#2a1d2e"/><path d="M22 31 Q24 33 26 31 M10 30 L4 28 M10 34 L4 35 M38 30 L44 28 M38 34 L44 35" stroke="#5b3418" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
-      <div class="brand-text">
-        <h1>MEOWTATION <span class="brand-ko">냥진화</span></h1>
-        <p class="subtitle">Playable Alpha v26 · Guest mode 게스트 모드 · 실제 자산이 아닙니다</p>
+  <header class="hud-bar hud-collapsed" id="hud-bar">
+    <div class="hud-compact">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 20 L10 6 L22 13 M36 20 L38 6 L26 13" fill="#f2cd7e" stroke="#5b3418" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="14" fill="#f7e3c0" stroke="#5b3418" stroke-width="2.4"/><circle cx="19" cy="26" r="2" fill="#2a1d2e"/><circle cx="29" cy="26" r="2" fill="#2a1d2e"/><path d="M22 31 Q24 33 26 31 M10 30 L4 28 M10 34 L4 35 M38 30 L44 28 M38 34 L44 35" stroke="#5b3418" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
+        <div class="brand-text">
+          <h1>MEOWTATION <span class="brand-ko">냥진화</span></h1>
+          <p class="subtitle">Playable Alpha v28 · Guest mode 게스트 모드 · 실제 자산이 아닙니다</p>
+        </div>
       </div>
-    </div>
-    <div class="hud-resources" aria-label="내 자산">
-      <div class="resource resource-main"><span class="resource-label">Balance 잔액</span><strong id="stat-balance">0 SOL</strong></div>
-      <div class="resource"><span class="resource-label">My Cat 내 고양이</span><strong id="stat-swords">없음 · 0/1</strong></div>
-    </div>
-    <div class="hud-tools">
-      <span id="wallet-status" class="wallet-status">게스트 모드</span>
-      <button id="wallet-btn" class="btn btn-iron btn-small" type="button">Connect Wallet 지갑 연결</button>
-      <button id="language-btn" class="btn btn-iron btn-small" type="button" data-preserve-lang="1" aria-label="Switch language 언어 전환">EN</button>
-      <button id="howto-btn" class="btn btn-iron btn-small" type="button">How to play 플레이 방법</button>
-      <button class="btn btn-iron btn-small" id="sound-btn" type="button" aria-pressed="true">소리 켜짐</button>
+      <div class="resource resource-main hud-balance"><span class="resource-label">Balance 잔액</span><strong id="stat-balance">0 SOL</strong></div>
       <button class="btn btn-iron btn-small noti-btn" id="noti-btn" type="button" aria-label="알림 센터 열기">알림 <span class="noti-badge" id="noti-badge" hidden>0</span></button>
+      <button class="btn btn-iron btn-small hud-toggle" id="hud-toggle" type="button" aria-expanded="false" aria-controls="hud-expanded" aria-label="메뉴 펼치기"><span class="hud-toggle-icon" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="hud-expanded" id="hud-expanded">
+      <div class="resource hud-mycat"><span class="resource-label">My Cat 내 고양이</span><strong id="stat-swords">없음 · 0/1</strong></div>
+      <div class="hud-tools">
+        <span id="wallet-status" class="wallet-status">게스트 모드</span>
+        <button id="wallet-btn" class="btn btn-iron btn-small" type="button">Connect Wallet 지갑 연결</button>
+        <button id="language-btn" class="btn btn-iron btn-small" type="button" data-preserve-lang="1" aria-label="Switch language 언어 전환">EN</button>
+        <button id="howto-btn" class="btn btn-iron btn-small" type="button">How to play 플레이 방법</button>
+        <button class="btn btn-iron btn-small" id="sound-btn" type="button" aria-pressed="true">소리 켜짐</button>
+      </div>
     </div>
   </header>
 
-  <p class="alpha-safety" role="note" data-preserve-lang="1"><strong>Alpha v26 · Guest mode</strong> — 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 지갑 연결은 필요 없습니다. 시드 문구나 개인키를 절대 입력하지 마세요.<br><span>Not real SOL, NFTs, or external-market trades. No wallet is required. Never enter a seed phrase or private key.</span></p>
+  <p class="alpha-safety" role="note" data-preserve-lang="1"><span class="safety-ko"><strong>알파 v28 · 게스트 모드</strong> — 실제 SOL·NFT가 아닙니다. 지갑 연결 불필요 · 시드 문구/개인키 입력 금지</span><span class="safety-en"><strong>Alpha v28 · Guest mode</strong> — Not real SOL or NFTs. No wallet required · Never enter a seed phrase or private key</span></p>
 
   <main class="layout">
     <!-- 고양이 방 무대 -->
@@ -1564,6 +1693,8 @@ input, select, textarea { font-size: 16px; }
         <div id="forge-result" class="forge-result" role="status"></div>
       </div>
 
+      <div id="cat-voice" class="cat-voice" role="status" hidden></div>
+      <div id="cat-meta" class="cat-meta"></div>
       <div id="forge-odds" class="forge-odds" aria-label="다음 진화 확률과 비용"></div>
       <div id="forge-invested" class="forge-invested"></div>
       <div id="evolution-coach" class="evolution-coach" aria-live="polite"></div>
@@ -1577,23 +1708,25 @@ input, select, textarea { font-size: 16px; }
         </div>
       </div>
 
-      <div class="utility-row">
-        <button class="btn btn-wood btn-small" data-buy="faucet" type="button">테스트 SOL 충전</button>
-        <button class="btn btn-wood btn-small" id="odds-btn" type="button">Odds 확률표 전체 보기</button>
-        <button class="btn btn-wood btn-small" id="profile-btn" type="button">Profile 성장 앨범</button>
-        <button class="btn btn-wood btn-small" id="share-btn" type="button">Share Card 공유 카드</button>
-      </div>
+      <details class="more-actions">
+        <summary>더보기</summary>
+        <div class="utility-row">
+          <button class="btn btn-wood btn-small" data-buy="faucet" type="button">테스트 SOL 충전</button>
+          <button class="btn btn-wood btn-small" id="odds-btn" type="button">Odds 확률표 전체 보기</button>
+          <button class="btn btn-wood btn-small" id="profile-btn" type="button">Profile 성장 앨범</button>
+          <button class="btn btn-wood btn-small" id="share-btn" type="button">Share Card 공유 카드</button>
+        </div>
+        <p class="hint stone-note">별사탕은 진화할 때 필요한 개수만큼만 소모해요. 미리 사서 쌓아두는 재고가 아니고, 거래·잔고 이월은 없습니다.</p>
+        <p class="hint draw-odds">입양 확률 · Common 일반 92% · Hidden 히든 7.7% · God 신 0.3% (종류 수와 별개)</p>
+      </details>
       <section id="trophy-shelf" class="trophy-shelf" aria-label="졸업 고양이 트로피 선반"></section>
-      <p class="hint stone-note">별사탕은 진화할 때 필요한 개수만큼만 소모해요. 미리 사서 쌓아두는 재고가 아니고, 거래·잔고 이월은 없습니다.</p>
-      <p class="hint draw-odds">입양 확률 · Common 일반 92% · Hidden 히든 7.7% · God 신 0.3% (종류 수와 별개)</p>
     </section>
 
     <!-- 하단 탭: 기록·운영 / 입양 마켓 / 냥도감 / 기록 -->
-    <nav class="game-tabs" role="tablist" aria-label="게임 메뉴">
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" id="tab-ops" aria-controls="panel-ops" data-tab="ops">Records &amp; Ops 기록·운영 <span class="noti-badge" id="ops-badge" hidden>0</span></button>
+    <nav class="game-tabs game-tabs-3" role="tablist" aria-label="게임 메뉴">
       <button class="tab-btn active" type="button" role="tab" aria-selected="true" id="tab-market" aria-controls="panel-market" data-tab="market">Adoption Market 입양 마켓</button>
       <button class="tab-btn" type="button" role="tab" aria-selected="false" id="tab-collection" aria-controls="panel-collection" data-tab="collection">Catdex 냥도감</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" id="tab-records" aria-controls="panel-records" data-tab="records">Records 기록</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" id="tab-ops" aria-controls="panel-ops" data-tab="ops">Records &amp; Ops 기록·운영 <span class="noti-badge" id="ops-badge" hidden>0</span></button>
     </nav>
 
     <section class="panel ops-panel tab-panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" data-tab-panel="ops" hidden>
@@ -1684,7 +1817,7 @@ input, select, textarea { font-size: 16px; }
       <div id="collection-body"></div>
     </section>
 
-    <section class="panel records-panel tab-panel" id="panel-records" role="tabpanel" aria-labelledby="tab-records" data-tab-panel="records" hidden>
+    <section class="panel records-panel tab-panel" id="panel-records" role="tabpanel" aria-label="기록" data-tab-panel="ops" hidden>
       <h2>Records 전적</h2>
       <div class="play-stats">
         <div class="play-stat"><span>Best 최고 진화</span><strong id="stat-best">+0</strong></div>
@@ -1705,7 +1838,7 @@ input, select, textarea { font-size: 16px; }
   </main>
 
   <footer class="footer">
-    <p>Playable Alpha v26: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.</p>
+    <p>Playable Alpha v28: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.</p>
   </footer>
 </div>
 
@@ -1774,6 +1907,7 @@ input, select, textarea { font-size: 16px; }
   <div id="profile-body"></div>
 </dialog>
 
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="app-loading" class="app-loading" role="status">Loading MEOWTATION… 고양이 방을 여는 중이에요</div>
 
 <script src="https://unpkg.com/@solana/web3.js@1.99.0/lib/index.iife.min.js"></script>
@@ -2144,6 +2278,17 @@ input, select, textarea { font-size: 16px; }
       "卒業猫の外部取引は検証済みマーケット経由のみ可能です。検証ゲートが閉じているため転送は実行していません。",
       "已毕业：外部交易必须通过已验证市场进行。验证门关闭，因此未发送转移。",
       "Graduado: las operaciones externas deben pasar por un mercado verificado. La puerta de verificación está cerrada, así que no se envió ninguna transferencia."],
+    ["Active", "アクティブ", "激活", "Activo"],
+    ["Trophy", "トロフィー", "奖杯", "Trofeo"],
+    ["Expand menu", "メニューを開く", "展开菜单", "Expandir menú"],
+    ["Collapse menu", "メニューを閉じる", "收起菜单", "Contraer menú"],
+    ["Tap to dismiss", "タップで閉じる", "点按关闭", "Toca para cerrar"],
+    ["Active slot full", "アクティブ枠使用中", "激活槽已满", "Espacio activo lleno"],
+    ["Pool closed", "プール閉鎖中", "池子已关闭", "Pool cerrado"],
+    ["Pool unavailable", "プール利用不可", "池子不可用", "Pool no disponible"],
+    ["MAX +20 · Meowgod complete", "MAX +20・猫神完成", "MAX +20 · 猫神完成", "MÁX +20 · Dios gato completo"],
+    ["Cancel the listing to evolve", "出品を取り消すと進化できます", "取消挂单后可进化", "Cancela la publicación para evolucionar"],
+    ["Evolve success!", "進化成功！", "进化成功！", "¡Evolución exitosa!"],
     ["MEOWTATION — Evolve your cat to +20", "MEOWTATION — 猫を+20まで進化", "MEOWTATION — 让猫进化到 +20", "MEOWTATION — Evoluciona tu gato hasta +20"]
   ];
   var DICTS = { ja: {}, zh: {}, es: {} };
@@ -8038,6 +8183,368 @@ input, select, textarea { font-size: 16px; }
 
 </script>
 <script>
+/*
+ * MEOWTATION 냥진화 — 감정 멘트 (v28)
+ * 고양이가 집사를 알아보고 애착이 쌓이는 느낌을 주는 상황별 한마디.
+ * 원칙: 소유욕보다 애착, 성취감과 '내가 키웠다'는 자부심,
+ * 삐짐·가출 좌절을 다독이는 위로. 과금 유도·도박성 표현과
+ * 확률 왜곡은 넣지 않는다. 돈 이야기는 멘트에 등장하지 않는다.
+ * 브라우저에서는 window.MeowVoice, Node에서는 module.exports.
+ */
+(function (global) {
+  "use strict";
+
+  // 각 줄은 [한국어, 영어]. {name} 이름, {breed} 품종, {level} 현재 단계,
+  // {next} 다음 단계를 치환한다. ja/zh/es는 영어 폴백을 쓴다.
+  var LINES = {
+    adopt: [
+      ["{name}이(가) 이동장 문틈으로 집사를 빤히 봐요. …이 사람이 내 집사인가?",
+       "{name} peers at you through the carrier door. …Is this my human?"],
+      ["처음 만난 날인데, {name}이(가) 벌써 집사 냄새를 외우는 중이에요.",
+       "First day together, and {name} is already memorizing your scent."],
+      ["{name}이(가) 작은 발로 집사 손등을 톡 건드렸어요. 인사는 끝났대요.",
+       "{name} tapped the back of your hand with a tiny paw. Hello, done."],
+      ["오늘부터 이 방은 {name}의 방이기도 해요. 집사는 룸메이트 1호입니다.",
+       "From today this room is {name}'s too. You are roommate number one."],
+      ["{name}이(가) 집사 무릎 근처에 자리를 잡았어요. 아직은 10cm 거리, 마음은 반쯤 왔어요.",
+       "{name} settled near your knees. Ten centimeters away, halfway into your heart."]
+    ],
+    adoptHidden: [
+      ["어…? {name}이(가) 왜 여기 있지? 본인도 조금 놀란 얼굴이에요.",
+       "Wait… why is {name} here? Even the cat looks surprised."],
+      ["히든 고양이 {name} 등장. 집사, 오늘 뭔가 특별한 날인가 봐요.",
+       "A hidden cat, {name}, appeared. Today must be special, human."],
+      ["{name}이(가) 아무렇지 않은 척 집사 옆에 앉았어요. 귀여운 병맛의 시작입니다.",
+       "{name} sat beside you like nothing happened. The adorable nonsense begins."]
+    ],
+    adoptGod: [
+      ["단 하나뿐인 냥신 {name}. 그런데 집사 앞에서는 그냥 골골거리는 고양이예요.",
+       "The one and only cat god, {name}. In front of you, just a purring cat."],
+      ["{name}이(가) 집사를 골랐어요. 신이 먼저 다가온 거예요, 이건.",
+       "{name} chose you. A god came to you first — that is rare."]
+    ],
+    adoptOddEye: [
+      ["두 눈 색이 달라요. {name}은(는) 집사를 두 가지 빛으로 보는 고양이예요.",
+       "Two different eye colors. {name} sees you in two kinds of light."],
+      ["오드아이 {name}. 왼쪽 눈도 오른쪽 눈도 집사만 따라다녀요.",
+       "Odd-eyed {name}. Both eyes, different colors, follow only you."]
+    ],
+    named: [
+      ["'{name}'. 이름을 부르자 귀가 쫑긋해요. 자기 이름인 줄 아는 것 같아요.",
+       "'{name}.' Ears perk up at the name. It already knows it is theirs."],
+      ["{name}이라는 이름, 마음에 든대요. 꼬리 끝이 살랑살랑 흔들려요.",
+       "{name} approves of the name. The tail tip is swaying happily."],
+      ["이제 {name}은(는) 그냥 고양이가 아니라, 집사가 이름을 지어준 고양이예요.",
+       "Now {name} is not just a cat, but the cat you named."]
+    ],
+    beforeEvolveLow: [
+      ["{name}이(가) 별사탕을 보고 눈을 반짝여요. 집사만 믿는다는 얼굴이에요.",
+       "{name}'s eyes sparkle at the Star Candy. A face that trusts only you."],
+      ["작은 몸으로 용기 내는 중이에요. {name} 옆에 집사가 있어서 괜찮대요.",
+       "A small body gathering courage. {name} says it is fine because you are here."],
+      ["{name}이(가) 집사 손에 머리를 비볐어요. 준비됐대요.",
+       "{name} rubbed its head against your hand. Ready, it says."]
+    ],
+    beforeEvolveMid: [
+      ["+{level}까지 함께 온 {name}. 이제 눈빛이 제법 의젓해요.",
+       "{name} has come with you to +{level}. That gaze looks quite grown-up now."],
+      ["{name}이(가) 집사를 한 번 보고, 앞을 봐요. 같이 가자고요.",
+       "{name} glances at you, then forward. Let's go together, it says."],
+      ["긴장되는 순간, {name}의 꼬리가 집사 발목에 살짝 닿았어요.",
+       "In the tense moment, {name}'s tail brushes your ankle."]
+    ],
+    beforeEvolveHigh: [
+      ["여기까지 온 것만으로 대단해요. {name}도, 집사도요.",
+       "Coming this far is already remarkable. Both {name} and you."],
+      ["{name}이(가) 조용히 숨을 골라요. 집사의 손길이 제일 큰 응원이에요.",
+       "{name} breathes quietly. Your touch is the biggest cheer."],
+      ["+{next}의 문 앞이에요. {name}은(는) 집사와 함께라서 겁내지 않아요.",
+       "Standing at the door to +{next}. {name} is not afraid, because you are together."]
+    ],
+    successLow: [
+      ["{name}이(가) 한 뼘 자랐어요! 집사가 키운 티가 나기 시작해요.",
+       "{name} grew a little! Your care is starting to show."],
+      ["진화 성공, {name}이(가) 뿌듯한 얼굴로 집사를 봐요. 칭찬해 주세요.",
+       "Evolution success. {name} looks at you proudly. Praise, please."],
+      ["작았던 {name}이(가) 조금씩 고양이다워져요. 집사 덕분이래요.",
+       "Little {name} is becoming more cat-like, thanks to you."],
+      ["{name}의 볼이 통통해졌어요. 잘 먹고 잘 큰 증거예요.",
+       "{name}'s cheeks got rounder. Proof of growing up well."]
+    ],
+    successMid: [
+      ["+{level} {name}. 아기냥 시절 사진이랑 비교하면 깜짝 놀랄 거예요.",
+       "+{level} {name}. Compare with kitten photos and you will be amazed."],
+      ["{name}이(가) 집사 어깨에 턱을 얹었어요. 자랑스럽다는 뜻이에요.",
+       "{name} rests its chin on your shoulder. That means pride."],
+      ["집사가 별사탕을 건넬 때마다 {name}은(는) 조금씩 빛나고 있어요.",
+       "Every Star Candy from your hand makes {name} shine a little more."],
+      ["{name}의 발걸음에 자신감이 붙었어요. 키운 보람이 이런 거죠.",
+       "{name} walks with confidence now. This is the joy of raising a cat."]
+    ],
+    successHigh: [
+      ["+{level}. {name}은(는) 이제 집사의 자랑 그 자체예요.",
+       "+{level}. {name} is now your pride itself."],
+      ["멀리서 봐도 빛나는 {name}. 집사와 함께한 시간이 만든 빛이에요.",
+       "{name} shines from afar. That light is made of time spent with you."],
+      ["{name}이(가) 집사 품에 얼굴을 묻었어요. 고맙다는 인사예요.",
+       "{name} buries its face in your arms. That is a thank-you."]
+    ],
+    successPreGrad: [
+      ["+14, 졸업까지 한 걸음. {name}이(가) 집사 손을 꼭 잡은 것 같아요.",
+       "+14, one step from graduation. {name} seems to hold your hand tight."],
+      ["내일이면 졸업반 {name}. 집사, 마음의 준비 되셨어요?",
+       "Tomorrow {name} is a graduating senior. Are you ready, human?"]
+    ],
+    graduate: [
+      ["+15 졸업! {name}이(가) 게임 밖 세상으로 나갈 자격을 얻었어요. 집사가 키워낸 졸업생이에요.",
+       "+15 graduation! {name} earned a passport to the world beyond. A graduate raised by you."],
+      ["졸업식 날, {name}은(는) 집사 곁을 떠나지 않아요. 자격은 얻었지만 마음은 여기래요.",
+       "Graduation day, and {name} stays by your side. Qualified to leave, heart stays here."],
+      ["{name}의 졸업은 집사의 졸업이기도 해요. 함께 여기까지 왔으니까요.",
+       "{name}'s graduation is yours too. You came this far together."]
+    ],
+    successPostGrad: [
+      ["졸업하고도 집사 곁에서 계속 자라는 {name}. 이게 진짜 애착이죠.",
+       "Graduated, yet still growing beside you. That is real attachment."],
+      ["+{level} {name}. 세상이 넓어져도 돌아올 곳은 집사 품이래요.",
+       "+{level} {name}. However wide the world, home is your arms."]
+    ],
+    max20: [
+      ["+20 완성. 아기냥 {name}이(가) 냥신이 됐어요. 집사가 만든 기적이에요.",
+       "+20 complete. Kitten {name} became a Meowgod. A miracle you raised."],
+      ["{name}의 여정이 정상에 닿았어요. 그래도 골골송은 집사 전용이에요.",
+       "{name}'s journey reached the summit. The purring is still only for you."]
+    ],
+    sulk: [
+      ["{name}이(가) 등 돌리고 앉았어요. 서운하지만, 집사가 미운 건 아니래요.",
+       "{name} turned its back. A little hurt, but not angry at you."],
+      ["삐졌어요. 그래도 꼬리 끝은 집사 쪽을 향해 있어요.",
+       "Sulking. But the tail tip still points toward you."],
+      ["오늘은 {name}의 컨디션이 그랬던 거예요. 집사 탓이 아니에요.",
+       "It was just {name}'s mood today. Not your fault."],
+      ["{name}이(가) 한숨 쉬듯 누웠어요. 조금 쉬면 또 집사를 찾을 거예요.",
+       "{name} flops down with a sigh. After a rest, it will look for you again."]
+    ],
+    sulkStreak: [
+      ["연속으로 삐지는 {name}. 그래도 집사 곁을 떠나진 않아요. 그게 답이에요.",
+       "{name} keeps sulking, yet never leaves your side. That says everything."],
+      ["{name}도 속상한가 봐요. 오늘은 그냥 같이 쉬는 날로 해요.",
+       "{name} seems upset too. Let today be a resting-together day."],
+      ["집사가 포기하지 않는 걸 {name}은(는) 알고 있어요. 그래서 곁에 있어요.",
+       "{name} knows you do not give up. That is why it stays."]
+    ],
+    sulkRecover: [
+      ["삐짐을 이겨낸 {name}! 집사를 믿고 다시 일어선 거예요.",
+       "{name} overcame the sulk! It stood up again, trusting you."],
+      ["돌아선 등이 다시 집사를 향했어요. {name}의 화해 방식이에요.",
+       "The turned back faces you again. That is {name}'s way of making up."]
+    ],
+    runaway: [
+      ["{name}이(가) 문 밖으로 달려나갔어요. 발자국이 한동안 남아 있을 거예요.",
+       "{name} ran out the door. Its paw prints will linger for a while."],
+      ["함께한 시간은 사라지지 않아요. {name}과의 추억은 기록에 남아요.",
+       "The time together does not vanish. Memories with {name} stay in the records."],
+      ["{name}은(는) 어딘가에서 잘 지낼 거예요. 집사에게 사랑받은 고양이니까요.",
+       "{name} will be fine somewhere. It was a cat loved by you."],
+      ["빈 방이 조금 쓸쓸해요. 그래도 집사는 좋은 집사였어요.",
+       "The empty room feels quiet. Still, you were a good human."]
+    ],
+    list: [
+      ["{name}이(가) 새 집을 기다리는 중이에요. 집사가 잘 키워준 덕에 당당해요.",
+       "{name} waits for a new home, confident thanks to your care."],
+      ["분양 등록 완료. {name}의 다음 집사도 분명 좋은 사람일 거예요.",
+       "Listed for rehome. {name}'s next human will surely be kind."],
+      ["{name}이(가) 집사를 한 번 올려다봐요. 잘 가라는 인사는 아직 이르대요.",
+       "{name} looks up at you. Too early for goodbye, it says."]
+    ],
+    sold: [
+      ["{name}이(가) 새 집으로 떠났어요. 집사가 키워낸 고양이라 어디서든 사랑받을 거예요.",
+       "{name} left for a new home. Raised by you, it will be loved anywhere."],
+      ["작별 인사 대신 골골송을 남기고 갔어요. {name}다운 이별이에요.",
+       "Instead of goodbye, {name} left a purr behind. Very {name}."],
+      ["{name}의 새 출발을 응원해요. 집사의 방은 언제나 열려 있어요.",
+       "Cheering for {name}'s new start. Your room stays open, always."]
+    ],
+    offerReceived: [
+      ["누군가 {name}에게 마음을 보냈어요. 집사가 키운 고양이라 알아보는 거예요.",
+       "Someone sent their heart to {name}. They recognize a well-raised cat."],
+      ["{name}을(를) 데려가고 싶다는 오퍼가 왔어요. {name}은(는) 집사 눈치만 봐요.",
+       "An offer arrived for {name}. {name} only watches your reaction."]
+    ],
+    bought: [
+      ["{name}이(가) 새 집사인 당신을 빤히 봐요. 천천히 친해져요, 우리.",
+       "{name} stares at its new human. Let's get close slowly."],
+      ["{name}의 새 챕터 시작. 이번 집사는 당신이에요.",
+       "A new chapter for {name}. This time, the human is you."]
+    ],
+    returnVisit: [
+      ["{name}이(가) 문 앞에서 기다리고 있었어요. 집사 오는 소리를 알아듣거든요.",
+       "{name} was waiting by the door. It knows the sound of you coming home."],
+      ["오랜만이에요, 집사. {name}은(는) 그동안 집사 자리에서 낮잠 잤대요.",
+       "Long time no see. {name} napped in your spot meanwhile."],
+      ["{name}이(가) 반갑다고 머리를 비벼요. 기다린 만큼 애교가 늘었어요.",
+       "{name} rubs its head in greeting. Waiting made it extra affectionate."]
+    ],
+    idle: [
+      ["{name}이(가) 집사를 바라보며 천천히 눈을 깜빡여요. 고양이식 '좋아해'예요.",
+       "{name} slow-blinks at you. That is cat for 'I like you.'"],
+      ["{name}의 골골송이 방을 채워요. 집사가 옆에 있을 때만 나는 소리예요.",
+       "{name}'s purring fills the room. It only sounds when you are near."],
+      ["{name}이(가) 집사 그림자를 사냥하는 중이에요. 진지합니다.",
+       "{name} is hunting your shadow. Very serious business."],
+      ["햇볕 자리에서 {name}이(가) 배를 보여요. 완전한 신뢰의 자세예요.",
+       "{name} shows its belly in the sun. A pose of complete trust."],
+      ["{name}이(가) 집사 발치에 털썩 누웠어요. 여기가 제일 좋대요.",
+       "{name} flops at your feet. This spot is the best, it says."],
+      ["{name}의 꼬리가 살랑살랑. 기분이 좋다는 신호예요.",
+       "{name}'s tail sways gently. A sign of a good mood."],
+      ["{name}이(가) 창밖을 보다 집사를 봐요. 세상에 집사만 한 구경거리는 없대요.",
+       "{name} looks out the window, then at you. Nothing beats watching you."],
+      ["{name}이(가) 앞발로 얼굴을 닦아요. 집사 앞에서 예뻐 보이고 싶대요.",
+       "{name} washes its face with a paw. Wants to look pretty for you."]
+    ],
+    profileNew: [
+      ["아직 서로 알아가는 중이에요. {name}은(는) 집사 냄새를 외우는 단계예요.",
+       "Still getting to know each other. {name} is memorizing your scent."],
+      ["{name}과의 첫 페이지가 막 시작됐어요.",
+       "The first page with {name} has just begun."]
+    ],
+    profileFriend: [
+      ["{name}은(는) 집사 발소리만 듣고도 달려와요. 친구가 됐어요.",
+       "{name} comes running at your footsteps. You are friends now."],
+      ["함께한 진화가 {name}과의 거리를 좁혔어요.",
+       "Evolving together brought {name} closer to you."]
+    ],
+    profileClose: [
+      ["{name}에게 집사는 세상의 중심이에요. 눈빛이 말해줘요.",
+       "To {name}, you are the center of the world. The eyes say so."],
+      ["{name}은(는) 집사 품이 제일 안전한 곳인 줄 알아요.",
+       "{name} knows your arms are the safest place."]
+    ],
+    profileFamily: [
+      ["졸업까지 함께한 {name}. 이제 가족이라는 말로도 부족해요.",
+       "{name} graduated with you. Even 'family' feels too small a word."],
+      ["{name}의 모든 단계에 집사가 있었어요. 그게 이 고양이의 역사예요.",
+       "You were there for every level of {name}. That is this cat's history."]
+    ]
+  };
+
+  // 성격별 말투 꼬리. 가끔 덧붙어 개체 차이를 만든다.
+  var PERSONALITY_TAILS = {
+    Sleepy: [["…졸린데도 집사 옆이 좋아요.", "…Sleepy, but your side is best."],
+             ["하품 한 번, 그래도 곁에 있어요.", "One yawn, still staying close."]],
+    Playful: [["장난감보다 집사가 더 재밌대요.", "You are more fun than any toy."],
+              ["폴짝! 기분이 하늘을 날아요.", "Hop! The mood is flying."]],
+    Cuddly: [["애교는 집사 전용이에요.", "The affection is only for you."],
+             ["뺨 비비기 서비스 중이에요.", "Cheek-rubbing service in progress."]],
+    Proud: [["도도하지만 집사한테만은 예외예요.", "Proud, but you are the exception."],
+            ["콧대는 높고, 마음은 집사 쪽이에요.", "Nose held high, heart toward you."]],
+    Mischievous: [["사고는 쳐도 집사 사랑은 확실해요.", "Mischief aside, the love is certain."],
+                  ["말썽 뒤에는 꼭 애교가 따라와요.", "Trouble is always followed by cuddles."]],
+    Regal: [["위엄 있게, 그러나 집사 곁에서요.", "Regally, yet right beside you."],
+            ["왕족의 품격으로 골골거려요.", "Purring with royal dignity."]]
+  };
+
+  function fill(template, ctx) {
+    return String(template)
+      .replace(/\{name\}/g, ctx.name || "")
+      .replace(/\{breed\}/g, ctx.breed || "")
+      .replace(/\{level\}/g, ctx.level == null ? "" : String(ctx.level))
+      .replace(/\{next\}/g, ctx.level == null ? "" : String(ctx.level + 1));
+  }
+
+  function bondOf(level, attempts) {
+    var lv = Number(level) || 0;
+    var at = Number(attempts) || 0;
+    if (lv >= 15 || at >= 25) return "family";
+    if (lv >= 8 || at >= 12) return "close";
+    if (lv >= 3 || at >= 4) return "friend";
+    return "new";
+  }
+
+  function successCategory(level) {
+    var lv = Number(level) || 0;
+    if (lv >= 20) return "max20";
+    if (lv === 15) return "graduate";
+    if (lv === 14) return "successPreGrad";
+    if (lv > 15) return "successPostGrad";
+    if (lv >= 10) return "successHigh";
+    if (lv >= 5) return "successMid";
+    return "successLow";
+  }
+
+  function beforeEvolveCategory(level) {
+    var lv = Number(level) || 0;
+    if (lv >= 13) return "beforeEvolveHigh";
+    if (lv >= 7) return "beforeEvolveMid";
+    return "beforeEvolveLow";
+  }
+
+  // recentIds에 든 줄은 피해서 고른다. 전부 최근이면 전체에서 고른다.
+  function pick(category, ctx, recentIds, rng) {
+    var pool = LINES[category] || LINES.idle;
+    var recent = recentIds || [];
+    var fresh = pool.map(function (line, i) { return i; })
+      .filter(function (i) { return recent.indexOf(category + ":" + i) < 0; });
+    var choices = fresh.length ? fresh : pool.map(function (line, i) { return i; });
+    var rand = typeof rng === "function" ? rng() : Math.random();
+    var idx = choices[Math.min(choices.length - 1, Math.floor(rand * choices.length))];
+    var ko = fill(pool[idx][0], ctx || {});
+    var en = fill(pool[idx][1], ctx || {});
+    // 성격 말투: 절반 확률로 짧은 꼬리를 덧붙인다(입양·가출 등 무거운
+    // 순간에는 붙이지 않는다).
+    var tailCats = { idle: 1, successLow: 1, successMid: 1, successHigh: 1,
+      sulk: 1, adopt: 1, named: 1, returnVisit: 1 };
+    var personality = ctx && ctx.personality;
+    if (tailCats[category] && personality && PERSONALITY_TAILS[personality]) {
+      var rand2 = typeof rng === "function" ? rng() : Math.random();
+      if (rand2 < 0.5) {
+        var tails = PERSONALITY_TAILS[personality];
+        var tail = tails[Math.floor(rand2 * 2 * tails.length) % tails.length];
+        ko += " " + tail[0];
+        en += " " + tail[1];
+      }
+    }
+    return {
+      id: category + ":" + idx,
+      category: category,
+      ko: ko,
+      en: en,
+      text: function (lang) { return lang === "ko" ? ko : en; }
+    };
+  }
+
+  function profileLine(cat, lang, recentIds, rng) {
+    var bond = bondOf(cat && cat.level, cat && cat.attempts);
+    var category = "profile" + bond.charAt(0).toUpperCase() + bond.slice(1);
+    return pick(category, {
+      name: (cat && (cat.customName || cat.name)) || "",
+      breed: (cat && cat.name) || "",
+      level: cat && cat.level,
+      personality: cat && cat.personality
+    }, recentIds, rng).text(lang);
+  }
+
+  var api = {
+    LINES: LINES,
+    PERSONALITY_TAILS: PERSONALITY_TAILS,
+    pick: pick,
+    bondOf: bondOf,
+    successCategory: successCategory,
+    beforeEvolveCategory: beforeEvolveCategory,
+    profileLine: profileLine,
+    categories: function () { return Object.keys(LINES); }
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  } else {
+    global.MeowVoice = api;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
 (function () {
   "use strict";
   var G = window.MeowGame;
@@ -8108,6 +8615,7 @@ input, select, textarea { font-size: 16px; }
       destroyedRecords: [], // 가출 기록 카드 (최근 10개)
       ops: G.defaultOpsState(), // 알림 센터 (운영 상태)
       vrfPending: null, // VRF 대기 상태(모의 알파에서는 화면 표시용)
+      voice: { recent: [], lastVisitAt: 0 }, // v28 감정 멘트: 최근 사용·마지막 방문
       preferences: { language: window.MeowI18n ? window.MeowI18n.detectLanguage(navigator.languages || [navigator.language]) : "en", languageManual: false, onboardingSeen: false },
       log: []
     };
@@ -8428,6 +8936,15 @@ input, select, textarea { font-size: 16px; }
       });
     }
     clean.ops = G.normalizeOpsState(parsed.ops);
+    if (parsed.voice && typeof parsed.voice === "object") {
+      clean.voice = {
+        recent: Array.isArray(parsed.voice.recent)
+          ? parsed.voice.recent.filter(function (id) {
+              return typeof id === "string" && /^[A-Za-z]+:\d+$/.test(id);
+            }).slice(-24) : [],
+        lastVisitAt: Math.max(0, finiteNum(parsed.voice.lastVisitAt))
+      };
+    }
     if (parsed.vrfPending && typeof parsed.vrfPending === "object" &&
         (parsed.vrfPending.action === "mint" || parsed.vrfPending.action === "evolution")) {
       clean.vrfPending = {
@@ -8517,6 +9034,20 @@ input, select, textarea { font-size: 16px; }
     if (lang === "ko") return ko;
     if (lang === "en") return en;
     return window.MeowI18n ? window.MeowI18n.translate(en, lang) : en;
+  }
+  // 병기 라벨("Common 일반")에서 현재 언어 부분만 남긴다.
+  function koPart(label) {
+    var m = String(label || "").match(/[\u3131-\u318E\uAC00-\uD7A3].*$/);
+    return m ? m[0] : String(label || "");
+  }
+  function enPart(label) {
+    return String(label || "").replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g, "").replace(/\s+/g, " ").trim();
+  }
+  function langPart(label) {
+    var lang = currentLanguage();
+    if (lang === "ko") return koPart(label);
+    var en = enPart(label);
+    return lang === "en" || !window.MeowI18n ? en : window.MeowI18n.translate(en, lang);
   }
   function displayCatName(cat) {
     return cat && cat.customName ? cat.customName : (cat ? cat.name : "");
@@ -8611,8 +9142,8 @@ input, select, textarea { font-size: 16px; }
     ["순손익", "Net"], ["냥도감 수집", "Catdex collection"], ["가출 기록", "Runaway memories"],
     ["집을 나간 고양이들의 추억", "Memories of cats that left home"], ["활동 기록", "Activity log"],
     ["게임 초기화", "Reset game"],
-    ["Playable Alpha v26: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.",
-      "Playable Alpha v26: cats, balances, listings, bids, and pool funds are simulated browser data, not real SOL, NFTs, or external-market trades. Play in guest mode; no wallet is required. Never enter a seed phrase or private key."],
+    ["Playable Alpha v28: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.",
+      "Playable Alpha v28: cats, balances, listings, bids, and pool funds are simulated browser data, not real SOL, NFTs, or external-market trades. Play in guest mode; no wallet is required. Never enter a seed phrase or private key."],
     ["NFT 상세", "NFT details"], ["닫기", "Close"], ["분양 등록", "List for rehome"],
     ["오퍼·입찰", "Offer / bid"], ["오퍼하기", "Make offer"], ["진화 확률표 전체", "All evolution odds"],
     ["진화 확률표", "Evolution odds"],
@@ -8694,6 +9225,95 @@ input, select, textarea { font-size: 16px; }
     return out;
   }
 
+  // 한국어 모드: 병기된 영어 라벨을 제거해 한글만 남긴다.
+  // EN_PHRASES의 병기 키에서 한글 부분만 남기는 규칙을 도출하고,
+  // 동적 라벨(칭호·무늬·꾸밈·배지)은 명시 목록으로 처리한다.
+  var KO_EXTRA_PAIRS = [
+    ["Graduated 졸업", "졸업"], ["In-game only 인게임 전용", "인게임 전용"],
+    ["External eligible 외부 거래 가능", "외부 거래 가능"],
+    ["Kitten 아기냥", "아기냥"], ["Curious 호기심냥", "호기심냥"],
+    ["Playful 장난꾸러기", "장난꾸러기"], ["Pouncer 폴짝냥", "폴짝냥"],
+    ["Explorer 탐험냥", "탐험냥"], ["Trickster 재간냥", "재간냥"],
+    ["Hunter 사냥꾼", "사냥꾼"], ["Shadow 그림자냥", "그림자냥"],
+    ["Guardian 수호냥", "수호냥"], ["Champion 챔피언냥", "챔피언냥"],
+    ["Noble 귀족냥", "귀족냥"], ["Mystic 신비냥", "신비냥"],
+    ["Star 별빛냥", "별빛냥"], ["Moon 달빛냥", "달빛냥"],
+    ["Aurora 오로라냥", "오로라냥"], ["Celestial 천공냥", "천공냥"],
+    ["Cosmic 우주냥", "우주냥"], ["Legend 전설냥", "전설냥"],
+    ["Divine 신성냥", "신성냥"], ["Eternal 영원냥", "영원냥"],
+    ["Meowgod 냥신", "냥신"],
+    ["Tabby 고등어무늬", "고등어무늬"], ["Tuxedo 턱시도", "턱시도"],
+    ["Calico 삼색", "삼색"], ["Solid 단색", "단색"],
+    ["Spotted 점박이", "점박이"], ["Rosette 로제트", "로제트"],
+    ["Point 포인트", "포인트"], ["Ticked 틱드", "틱드"],
+    ["Tortoiseshell 카오스", "카오스"], ["Bicolor 바이컬러", "바이컬러"],
+    ["Van 반 무늬", "반 무늬"],
+    ["Natural 자연형", "자연형"], ["Pastel 파스텔형", "파스텔형"],
+    ["Elegant 우아형", "우아형"], ["Royal 왕실형", "왕실형"],
+    ["Guardian 수호형", "수호형"], ["Mystic 신비형", "신비형"],
+    ["Wild 야생형", "야생형"], ["Fashion 패션형", "패션형"],
+    ["Comic 코믹형", "코믹형"], ["Cosmic 우주형", "우주형"],
+    ["Divine 신성형", "신성형"],
+    ["EVOLVE 성공", "성공"], ["GOD 신", "신"], ["HIDDEN 히든", "히든"],
+    ["Power ·", "·"], ["MAX +20", "+20"],
+    ["Records 전적", "전적"], ["Best 최고 진화", "최고 진화"],
+    ["Adopted 입양한 고양이", "입양한 고양이"],
+    ["Ran Away 가출한 고양이", "가출한 고양이"],
+    ["Rehomed 분양 횟수", "분양 횟수"],
+    ["Ran Away 가출 기록", "가출 기록"],
+    ["Buy Now 즉시구매", "즉시구매"], ["Auction 경매", "경매"],
+    ["Offers 탭", "오퍼 탭"], ["Activity 탭", "거래 내역 탭"],
+    ["Offer 오퍼", "오퍼"], ["Sale 체결", "체결"],
+    ["Listed 등록", "등록"], ["Transfer 이전", "이전"], ["Pool 풀", "풀"]
+  ];
+  var KO_PAIRS = null;
+  function koreanPairs() {
+    if (KO_PAIRS) return KO_PAIRS;
+    var seen = {};
+    var pairs = [];
+    EN_PHRASES.concat(KO_EXTRA_PAIRS).forEach(function (pair) {
+      var key = pair[0];
+      var m = key.match(/[\u3131-\u318E\uAC00-\uD7A3].*$/);
+      if (!m || m.index === 0) return; // 병기 키만
+      if (seen[key]) return;
+      seen[key] = true;
+      pairs.push([key, m[0]]);
+    });
+    KO_PAIRS = pairs.sort(function (a, b) { return b[0].length - a[0].length; });
+    return KO_PAIRS;
+  }
+  function koreanizeText(text) {
+    var out = String(text == null ? "" : text);
+    if (!/[\u3131-\u318E\uAC00-\uD7A3]/.test(out)) return out;
+    koreanPairs().forEach(function (pair) {
+      if (out.indexOf(pair[0]) >= 0) out = out.split(pair[0]).join(pair[1]);
+    });
+    return out;
+  }
+  function applyKoreanLabels(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var parent = node.parentElement;
+        if (!parent || parent.closest("[data-preserve-lang], script, style")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return /[A-Za-z]/.test(node.nodeValue) &&
+          /[\u3131-\u318E\uAC00-\uD7A3]/.test(node.nodeValue)
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) { node.nodeValue = koreanizeText(node.nodeValue); });
+    root.querySelectorAll("[placeholder], [title], [aria-label]").forEach(function (el) {
+      if (el.closest("[data-preserve-lang]")) return;
+      ["placeholder", "title", "aria-label"].forEach(function (attr) {
+        var value = el.getAttribute(attr);
+        if (value) el.setAttribute(attr, koreanizeText(value));
+      });
+    });
+  }
+
   function applyLanguage(root) {
     var lang = currentLanguage();
     document.documentElement.lang = lang;
@@ -8705,7 +9325,8 @@ input, select, textarea { font-size: 16px; }
       langBtn.textContent = window.MeowI18n ? window.MeowI18n.LABELS[lang] : lang.toUpperCase();
       langBtn.setAttribute("aria-label", t("Switch language", "언어 전환"));
     }
-    if (lang === "ko" || !root) return;
+    if (!root) return;
+    if (lang === "ko") { applyKoreanLabels(root); return; }
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var parent = node.parentElement;
@@ -8854,14 +9475,88 @@ input, select, textarea { font-size: 16px; }
   /* ---------- 운영 연동: 알림 센터 ----------
    * 오퍼·가격 알림·이상 거래 탐지는 알림 센터에 쌓인다.
    * 별도 보상 레이어 없이 핵심 루프(입양→진화→분양/거래)에 집중한다. */
-  function pushNotification(type, title, body) {
+  var toastTimer = null;
+  var toastGoto = null;
+  function showToast(title, goto) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = title;
+    el.hidden = false;
+    el.classList.add("show");
+    toastGoto = goto || null;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show"); el.hidden = true; toastGoto = null;
+    }, 4200);
+  }
+  function gotoNotification(goto) {
+    if (!goto) return;
+    if (goto.sub) marketSubTab = goto.sub;
+    if (goto.tab) activateTab(goto.tab);
+    render();
+    var panel = goto.tab
+      ? document.querySelector('[data-tab-panel="' + goto.tab + '"]')
+      : document.querySelector(".stage-panel");
+    if (panel) panel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  }
+  // 거래 이벤트 알림: 알림 센터 항목 + 얼굴을 가리지 않는 하단 토스트.
+  function pushNotification(type, title, body, goto) {
     if (!state.ops) state.ops = G.defaultOpsState();
     state.ops.notifications.unshift({
       id: "noti-" + Date.now() + "-" + Math.floor(Math.random() * 1e6),
-      type: type, title: title, body: body || "", at: Date.now(), read: false
+      type: type, title: title, body: body || "", at: Date.now(), read: false,
+      goto: goto || null
     });
     if (state.ops.notifications.length > 40) state.ops.notifications.length = 40;
+    showToast(title, goto);
   }
+  /* ---------- v28 감정 멘트 ----------
+   * 고양이가 집사를 알아보고 애착이 쌓이는 한마디. 최근 멘트는
+   * 피해서 고르고, 무대 하단 배너/말풍선에만 표시해 얼굴을 가리지 않는다. */
+  var VOICE = window.MeowVoice || null;
+  function voiceCtx(cat) {
+    var personality = traitValue(cat, "personality").split(" ")[0];
+    return {
+      name: displayCatName(cat),
+      breed: cat ? cat.name : "",
+      level: cat ? cat.level : 0,
+      personality: personality
+    };
+  }
+  function voiceLine(cat, category) {
+    if (!VOICE || !cat) return "";
+    if (!state.voice) state.voice = { recent: [], lastVisitAt: 0 };
+    var picked = VOICE.pick(category, voiceCtx(cat), state.voice.recent);
+    state.voice.recent.push(picked.id);
+    if (state.voice.recent.length > 24) {
+      state.voice.recent = state.voice.recent.slice(-24);
+    }
+    return picked.text(currentLanguage());
+  }
+  function adoptVoiceCategory(cat) {
+    if (cat.rarity === "god") return "adoptGod";
+    if (cat.rarity === "hidden") return "adoptHidden";
+    var ensured = G.ensureAppearance(cat);
+    if (ensured.appearance.eye && ensured.appearance.eye.oddEye) return "adoptOddEye";
+    return "adopt";
+  }
+  // 무대 말풍선: 같은 고양이·단계에서는 60초간 같은 멘트를 유지하고,
+  // 탭하면 새 멘트로 바뀐다. render()가 자주 불려도 깜빡이지 않는다.
+  var voiceBubbleCache = { key: "", text: "", at: 0 };
+  function renderVoiceBubble(sword) {
+    var el = document.getElementById("cat-voice");
+    if (!el) return;
+    if (!sword || !VOICE) { el.hidden = true; el.textContent = ""; return; }
+    var key = sword.id + ":" + sword.level + ":" + currentLanguage();
+    if (voiceBubbleCache.key !== key ||
+        Date.now() - voiceBubbleCache.at > 60000) {
+      voiceBubbleCache = { key: key, text: voiceLine(sword, "idle"), at: Date.now() };
+    }
+    el.hidden = false;
+    el.textContent = voiceBubbleCache.text;
+    el.title = t("Tap to hear another line", "탭하면 다른 한마디를 들려줘요");
+  }
+
   function unreadNotificationCount() {
     return state.ops ? state.ops.notifications.filter(function (n) { return !n.read; }).length : 0;
   }
@@ -9157,7 +9852,7 @@ input, select, textarea { font-size: 16px; }
     var graduated = G.isGraduated(cat);
     return '<span class="graduation-badge ' +
       (graduated ? "is-graduated" : "is-in-game") + '">' +
-      (graduated ? "Graduated 졸업" : "In-game only 인게임 전용") + "</span>";
+      (graduated ? t("Graduated", "졸업") : t("In-game only", "인게임 전용")) + "</span>";
   }
   function graduationProgressHtml(cat) {
     var status = G.graduationStatus(cat);
@@ -9418,9 +10113,9 @@ input, select, textarea { font-size: 16px; }
         G.evolutionTitle(sword.level).split(" ")[0] + " · Charm " + G.charmOf(sword) +
         '<br><span class="cat-origin">' + esc(breedTraitSummaryEn(sword)) + "</span>";
     }
-    return '<span class="rarity-' + rarityId + '">' + esc(rarity.label) + "</span> " +
-      esc(G.kindById(sword.kind).label) + " · +" +
-      sword.level + "단계 · " + G.evolutionTitle(sword.level) + " · Charm 매력 " + G.charmOf(sword) +
+    return '<span class="rarity-' + rarityId + '">' + esc(langPart(rarity.label)) + "</span> " +
+      esc(langPart(G.kindById(sword.kind).label)) + " · +" +
+      sword.level + "단계 · " + langPart(G.evolutionTitle(sword.level)) + " · 매력 " + G.charmOf(sword) +
       '<br><span class="cat-origin">' + esc(origin) + " · " + esc(traits) + "</span>";
   }
 
@@ -9466,9 +10161,11 @@ input, select, textarea { font-size: 16px; }
       els["forge-info"].innerHTML =
         '<div class="sword-name">+' + sword.level + ' <span data-preserve-lang="1">' +
           esc(displayCatName(sword)) + "</span></div>" +
-        '<div class="cat-title">' + G.evolutionTitle(sword.level) + " " +
-          graduationBadgeHtml(sword) + "</div>" +
-        '<div class="sword-meta">' + swordMeta(sword) + "</div>";
+        '<div class="cat-title">' + langPart(G.evolutionTitle(sword.level)) + " " +
+          graduationBadgeHtml(sword) + "</div>";
+      var catMeta = document.getElementById("cat-meta");
+      if (catMeta) catMeta.innerHTML = '<div class="sword-meta">' + swordMeta(sword) + "</div>";
+      renderVoiceBubble(sword);
       els["forge-invested"].innerHTML = graduationProgressHtml(sword) +
         investedHtml(sword) +
         '<div class="sword-serial">일련번호 ' + serialOf(sword) + " · 탄생 " +
@@ -9480,10 +10177,10 @@ input, select, textarea { font-size: 16px; }
       } else {
         var row = G.enhanceTableFor(sword.rarity)[sword.level];
         els["forge-odds"].innerHTML =
-          '<span class="odds-chip odds-success">Evolve 성공<b>' + row[0] + "%</b></span>" +
-          '<span class="odds-chip">Sulk 삐짐<b>' + row[1] + "%</b></span>" +
-          '<span class="odds-chip odds-destroy">Ran Away 가출<b>' + row[2] + "%</b></span>" +
-          '<span class="odds-chip odds-cost">Star Candy 별사탕<b>' +
+          '<span class="odds-chip odds-success">' + t("Evolve", "성공") + "<b>" + row[0] + "%</b></span>" +
+          '<span class="odds-chip">' + t("Sulk", "삐짐") + "<b>" + row[1] + "%</b></span>" +
+          '<span class="odds-chip odds-destroy">' + t("Ran away", "가출") + "<b>" + row[2] + "%</b></span>" +
+          '<span class="odds-chip odds-cost">' + t("Star Candies", "별사탕") + "<b>" +
             G.enhanceStoneCount(sword.level) + "개</b></span>" +
           '<div class="risk-preview">' +
           "<span>가출하면 고양이가 집을 나가요. 삐지면 단계는 그대로예요.</span>" +
@@ -9496,6 +10193,9 @@ input, select, textarea { font-size: 16px; }
       els["forge-empty"].style.display = "block";
       els["forge-sword"].innerHTML = "";
       els["forge-info"].innerHTML = "";
+      var emptyMeta = document.getElementById("cat-meta");
+      if (emptyMeta) emptyMeta.innerHTML = "";
+      renderVoiceBubble(null);
       els["forge-odds"].innerHTML = "";
       els["forge-invested"].innerHTML = "";
     }
@@ -9528,19 +10228,23 @@ input, select, textarea { font-size: 16px; }
     var enhanceCostSol = usdToSol(enhanceCostUsd);
     els["enhance-btn"].disabled = !sword || sword.level >= G.MAX_LEVEL || !!sword.listedPriceUsd || enhancing || !!state.vrfPending;
     els["enhance-btn"].textContent = !sword
-      ? "Adopt a kitten first · 먼저 고양이를 입양해주세요"
+      ? t("Adopt a kitten first", "먼저 고양이를 입양해주세요")
       : sword.level >= G.MAX_LEVEL
-        ? "MAX +20 냥신 완성"
+        ? t("MAX +20 · Meowgod complete", "+20 냥신 완성")
         : sword.listedPriceUsd
-          ? "분양 등록 중에는 진화할 수 없어요"
+          ? t("Cancel the listing to evolve", "분양 등록 중에는 진화할 수 없어요")
           : state.balance < enhanceCostSol
-            ? "잔액 부족 · " + stoneCostText(sword.level) + " 필요"
-            : "Evolve 진화하기  +" + sword.level + " → +" + (sword.level + 1) +
+            ? t("Not enough balance", "잔액 부족") + " · " + stoneCostText(sword.level)
+            : t("Evolve", "진화하기") + "  +" + sword.level + " → +" + (sword.level + 1) +
               " · " + stoneCostText(sword.level);
     els["mint-btn"].disabled = !!sword || state.balance < usdToSol(G.MINT_COST_USD) || enhancing || !!state.vrfPending;
     els["mint-btn"].textContent = sword
-      ? "활성 슬롯 사용 중 · 분양·트로피 보관·가출 후 입양"
-      : "Adopt 입양하기 · " + solText(G.MINT_COST_USD);
+      ? t("Active slot full", "활성 슬롯 사용 중")
+      : t("Adopt", "입양하기") + " · " + solText(G.MINT_COST_USD);
+    els["mint-btn"].title = sword
+      ? t("Rehome, store as trophy, or wait for runaway before adopting again.",
+          "분양하거나 트로피로 보관한 뒤, 또는 가출한 뒤에 다시 입양할 수 있어요.")
+      : "";
     els["mint-btn"].classList.toggle("btn-attention", !sword);
     els["sell-npc-btn"].disabled = !sword || enhancing;
     var poolQuote = sword ? G.quotePoolSell(sword, syncPool()) : null;
@@ -9548,12 +10252,16 @@ input, select, textarea { font-size: 16px; }
     els["sell-npc-btn"].disabled = !sword || enhancing || !!state.vrfPending ||
       !poolQuote.ok || !!poolBlock;
     els["sell-npc-btn"].textContent = sword
-      ? (poolQuote.ok && !poolBlock ? "Pool Sell 풀에 바로 분양"
-        : !state.pool.enabled ? "유동성 풀 닫힘 · 바로 분양 불가"
-        : "유동성 풀 고갈/제한 · 바로 분양 불가")
-      : "Pool Sell 풀에 바로 분양";
+      ? (poolQuote.ok && !poolBlock ? t("Rehome via pool", "풀에 바로 분양")
+        : !state.pool.enabled ? t("Pool closed", "유동성 풀 닫힘")
+        : t("Pool unavailable", "풀 이용 불가"))
+      : t("Rehome via pool", "풀에 바로 분양");
+    els["sell-npc-btn"].title = sword && !state.pool.enabled
+      ? t("The liquidity pool is closed, so instant rehome is unavailable.",
+          "유동성 풀이 닫혀 있어 바로 분양할 수 없어요.")
+      : "";
     els["list-btn"].disabled = !sword || enhancing || !!state.vrfPending;
-    els["list-btn"].textContent = sword && sword.listedPriceUsd ? "분양 등록 취소" : "List 분양 등록";
+    els["list-btn"].textContent = sword && sword.listedPriceUsd ? t("Cancel listing", "분양 등록 취소") : t("List for rehome", "분양 등록");
     if (els["profile-btn"]) els["profile-btn"].disabled = !sword;
     if (els["share-btn"]) els["share-btn"].disabled = !sword;
     renderEvolutionCoach(sword);
@@ -9585,6 +10293,7 @@ input, select, textarea { font-size: 16px; }
         t("Move active cat to trophy shelf", "활성 고양이를 트로피로 보관") +
         "</button>" : "";
     if (!trophies.length && !activeAction) {
+      el.style.display = "none"; // 빈 선반은 메인 화면을 복잡하게 만들지 않는다
       el.innerHTML = '<div class="trophy-empty"><strong>' +
         t("Trophy shelf", "트로피 선반") + '</strong><span>' +
         t("Graduated +15 cats can be kept here. Only one cat can be active for evolution.",
@@ -9592,6 +10301,7 @@ input, select, textarea { font-size: 16px; }
         "</span></div>";
       return;
     }
+    el.style.display = "";
     el.innerHTML =
       '<div class="trophy-head"><div><h3>' +
         t("Trophy shelf", "트로피 선반") + " · " + trophies.length +
@@ -10007,6 +10717,9 @@ input, select, textarea { font-size: 16px; }
     };
     state.bids.unshift(bid);
     pushActivity("offer", "Bid 입찰 · " + bidConditionText(bid) + " · 나", bid.priceUsd);
+    pushNotification("bid", "입찰을 보냈어요 · " + bidConditionText(bid),
+      G.formatSol(escrowSol) + " SOL이 에스크로에 예치됐어요.",
+      { tab: "market", sub: "bids" });
     addLog("입찰 예치: " + G.formatSol(priceSol) + " SOL × " + qty + " (에스크로)");
     setResult("입찰 완료! " + G.formatSol(escrowSol) + " SOL이 에스크로에 예치됐어요.", "ok");
     render();
@@ -10273,7 +10986,7 @@ input, select, textarea { font-size: 16px; }
       "<h3>내 매물에 들어온 오퍼</h3>" +
       (incoming || '<p class="empty-note">아직 들어온 오퍼가 없어요. 고양이를 등록하면 유저들이 오퍼를 보냅니다.</p>') +
       "<h3>내가 보낸 오퍼</h3>" +
-      (mine || '<p class="empty-note">보낸 오퍼가 없어요. 매물 카드에서 Offer를 눌러보세요.</p>');
+      (mine || '<p class="empty-note">보낸 오퍼가 없어요. 매물 카드에서 오퍼를 눌러보세요.</p>');
   }
 
   /* ---------- NFT 상세 모달 ---------- */
@@ -10544,6 +11257,7 @@ input, select, textarea { font-size: 16px; }
           '<button type="button" class="btn btn-forge" data-buy-listing="' + esc(listing.id) + '">Buy Now 즉시구매 · ' +
           solText(listingUsd(listing)) + "</button>";
     }
+    applyLanguage(dialog);
     if (dialog.showModal) dialog.showModal();
     else dialog.setAttribute("open", "");
     renderCollectionStats();
@@ -10722,11 +11436,14 @@ input, select, textarea { font-size: 16px; }
     var notiRows = state.ops.notifications.map(function (n) {
       return '<div class="noti-row' + (n.read ? " read" : " unread") + '">' +
         '<span class="noti-type noti-' + esc(n.type) + '">' +
-        esc({ offer: "오퍼", price: "가격 알림",
+        esc({ offer: "오퍼", price: "가격 알림", trade: "체결",
+          listing: "분양 등록", bid: "입찰",
           abuse: "이상 거래", info: "안내" }[n.type] || "안내") + "</span>" +
         '<div class="noti-main"><div class="noti-title">' + esc(n.title) + "</div>" +
         (n.body ? '<div class="noti-desc">' + esc(n.body) + "</div>" : "") +
         '<div class="ar-meta">' + timeAgo(n.at) + "</div></div>" +
+        (n.goto ? '<button type="button" class="btn btn-small" data-noti-goto="' +
+          esc(n.id) + '">보기</button>' : "") +
         (n.read ? "" : '<button type="button" class="btn btn-small btn-ghost" data-noti-read="' +
           esc(n.id) + '">읽음</button>') +
         "</div>";
@@ -10816,9 +11533,15 @@ input, select, textarea { font-size: 16px; }
     }).join("");
   }
 
+  var resultTimer = null;
   function setResult(text, cls) {
-    els["forge-result"].textContent = text;
-    els["forge-result"].className = "forge-result " + (cls || "");
+    var el = els["forge-result"];
+    el.textContent = text;
+    el.className = "forge-result show " + (cls || "");
+    el.title = t("Tap to dismiss", "탭하면 닫혀요");
+    if (resultTimer) clearTimeout(resultTimer);
+    // 결과 배너는 고양이 얼굴을 가리지 않게 무대 하단에 잠깐만 뜬다.
+    resultTimer = setTimeout(function () { el.className = "forge-result"; el.textContent = ""; }, 4200);
   }
 
   var ANIM_CLASSES = ["anim-mint", "anim-success", "anim-maintain", "anim-destroy"];
@@ -11109,13 +11832,14 @@ input, select, textarea { font-size: 16px; }
   function openDialogById(id) {
     var dialog = document.getElementById(id);
     if (!dialog) return null;
+    applyLanguage(dialog);
     if (dialog.showModal && !dialog.open) dialog.showModal();
     else dialog.setAttribute("open", "");
     return dialog;
   }
   function traitLine(cat, key) {
     var value = traitValue(cat, key);
-    return isEnglish() ? translateEnglishText(value) : value;
+    return currentLanguage() === "ko" ? koreanizeText(value) : translateEnglishText(value);
   }
   function eyeTraitLine(cat) {
     var ensured = G.ensureAppearance(cat);
@@ -11163,7 +11887,8 @@ input, select, textarea { font-size: 16px; }
         '<input id="reveal-name" type="text" maxlength="24" autocomplete="off" placeholder="' +
           t("e.g. Mochi", "예: 모찌") + '" value="' + esc(cat.customName || "") + '"></label>' +
         '<p class="hint">' + t("You can leave it blank and use the breed name.",
-          "비워두면 품종 이름으로 불러요.") + '</p>';
+          "비워두면 품종 이름으로 불러요.") + '</p>' +
+        '<p class="reveal-voice">' + esc(voiceLine(cat, adoptVoiceCategory(cat))) + '</p>';
     }
     body.innerHTML =
       '<p class="reveal-step">' + stepLabel + '</p>' +
@@ -11215,8 +11940,12 @@ input, select, textarea { font-size: 16px; }
       addLog(t("Named the cat ", "고양이 이름: ") +
         (revealCat.customName || revealCat.name));
     }
+    var namedCat = revealCat;
     if (revealTimer) clearTimeout(revealTimer);
     closeDialog("reveal-dialog");
+    if (namedCat && namedCat.customName) {
+      setResult(voiceLine(namedCat, "named"), "ok");
+    }
     var special = isSpecialCat(revealCat);
     revealCat = null;
     render();
@@ -11291,6 +12020,11 @@ input, select, textarea { font-size: 16px; }
         '</div>';
     }
     body.innerHTML =
+      '<p class="profile-voice">' + esc(VOICE
+        ? VOICE.profileLine(Object.assign({}, cat, {
+            personality: traitValue(cat, "personality").split(" ")[0]
+          }), currentLanguage(), state.voice ? state.voice.recent : [])
+        : "") + '</p>' +
       '<div class="profile-head"><div class="profile-art">' + catSvg(cat) + '</div>' +
         '<div><h3>+' + cat.level + ' <span data-preserve-lang="1">' +
           esc(displayCatName(cat)) + '</span></h3>' +
@@ -11595,14 +12329,15 @@ input, select, textarea { font-size: 16px; }
     state.sword = sword;
     var rarity = G.rarityById(sword.rarity);
     var dexNote = isNewInDex ? " 냥도감에 새로 기록!" : "";
+    var adoptVoice = voiceLine(sword, adoptVoiceCategory(sword));
     if (sword.rarity === "god") {
-      setResult("GOD 신 등장!! 단 하나뿐인 " + sword.name + "" + dexNote, "ok");
+      setResult("신 등장!! 단 하나뿐인 " + sword.name + "" + dexNote + " " + adoptVoice, "ok");
       addLog("신 고양이 입양: " + sword.name);
     } else if (sword.rarity === "hidden") {
-      setResult("HIDDEN 히든 등장! " + sword.name + " …이게 왜 여기 있지?" + dexNote, "ok");
+      setResult("히든 등장! " + sword.name + " …이게 왜 여기 있지?" + dexNote + " " + adoptVoice, "ok");
       addLog("히든 고양이 입양: " + sword.name);
     } else {
-      setResult(rarity.label + " 분류 " + sword.name + " 입양!" + dexNote, "");
+      setResult(rarity.label + " 분류 " + sword.name + " 입양!" + dexNote + " " + adoptVoice, "");
       addLog("고양이 입양: " + sword.name + " (" + rarity.label + ")");
     }
     render();
@@ -11644,7 +12379,8 @@ input, select, textarea { font-size: 16px; }
     state.stats.spentUsd = Math.round(((state.stats.spentUsd || 0) + costUsd) * 100) / 100;
     enhancing = true;
     els["forge-crack"].classList.remove("show");
-    setResult("별사탕 " + G.starCandyCount(sword.level) + "개를 먹는 중… 냠냠", "");
+    setResult("별사탕 " + G.starCandyCount(sword.level) + "개를 먹는 중… 냠냠 " +
+      voiceLine(sword, VOICE ? VOICE.beforeEvolveCategory(sword.level) : "idle"), "");
     render();
 
     startSimulatedVrf("evolution", function () {
@@ -11703,8 +12439,8 @@ input, select, textarea { font-size: 16px; }
         });
         if (state.destroyedRecords.length > 10) state.destroyedRecords.length = 10;
         state.sword = null;
-        setResult("Ran Away 가출! +" + sword.level + " " + displayCatName(sword) +
-          "이(가) 문 밖으로 달려나갔어요. " + ceremony.message, "bad");
+        setResult("가출! +" + sword.level + " " + displayCatName(sword) +
+          "이(가) 문 밖으로 달려나갔어요. " + voiceLine(sword, "runaway"), "bad");
         addLog("가출: +" + sword.level + " " + sword.name);
         render();
         els["forge-sword"].innerHTML = destroyedSvg;
@@ -11722,7 +12458,7 @@ input, select, textarea { font-size: 16px; }
       pushProvenance(result.sword, "evolve",
         result.outcome === "success"
           ? "Evolved 진화 +" + sword.level + " → +" + result.sword.level
-          : "Sulk 삐짐 · +" + sword.level + " 유지");
+          : "삐짐 · +" + sword.level + " 유지");
       if (justGraduated) {
         pushProvenance(result.sword, "graduation",
           "Graduated 졸업 · +15 외부 마켓 거래 자격 해금");
@@ -11734,12 +12470,15 @@ input, select, textarea { font-size: 16px; }
       state.sword = result.sword;
       state.stats.bestLevel = Math.max(state.stats.bestLevel, result.sword.level);
       if (result.outcome === "success") {
+        var successVoice = voiceLine(result.sword,
+          (sword.currentSulkStreak || 0) >= 2 ? "sulkRecover"
+            : VOICE ? VOICE.successCategory(result.sword.level) : "idle");
         setResult(justGraduated
           ? t("GRADUATED! +14 → +15 · external marketplace eligibility unlocked · ",
               "졸업 성공! +14 → +15 · 외부 마켓 거래 자격 해금 · ") +
             displayCatName(sword) + " · " + ceremony.message
-          : "EVOLVE 성공! +" + sword.level + " → +" + result.sword.level + " " +
-            displayCatName(sword) + " · " + ceremony.message, "ok");
+          : t("Evolve success! +", "진화 성공! +") + sword.level + " → +" + result.sword.level + " " +
+            displayCatName(sword) + " · " + successVoice, "ok");
         addLog("진화 성공: " + sword.name + " +" + sword.level + " → +" + result.sword.level +
           (justGraduated ? " · 졸업" : ""));
         render(); animateForge("anim-success"); spawnParticles("success", result.sword); stageFlash("success");
@@ -11751,7 +12490,8 @@ input, select, textarea { font-size: 16px; }
             reducedMotion ? 80 : 950);
         }
       } else { // 삐짐
-        setResult("Sulk 삐짐 · +" + sword.level + " 그대로예요 · " + ceremony.message, "warn");
+        setResult("삐짐 · +" + sword.level + " 그대로예요 · " +
+          voiceLine(result.sword, result.sword.currentSulkStreak >= 2 ? "sulkStreak" : "sulk"), "warn");
         addLog("진화 삐짐: +" + sword.level + " " + sword.name);
         render(); animateForge("anim-maintain"); spawnParticles("maintain", result.sword);
         SFX.maintain();
@@ -11852,12 +12592,18 @@ input, select, textarea { font-size: 16px; }
       if (refundSol > 0) {
         state.balance += refundSol;
         addLog("만료 오퍼 에스크로 반환: " + G.formatSol(refundSol) + " SOL");
+        pushNotification("offer", "오퍼가 만료됐어요 · " + (offer.catName || "고양이"),
+          "예치금 " + G.formatSol(refundSol) + " SOL이 잔액으로 반환됐어요.",
+          { tab: "market", sub: "offers" });
       }
     });
     (state.incomingOffers || []).forEach(function (offer) {
       if (offer.status === "open" && isExpired(offer.expiresAt, now)) {
         offer.status = "expired";
         changed = true;
+        pushNotification("offer", "받은 오퍼가 만료됐어요 · " + (offer.catName || "고양이"),
+          offer.from + " 님의 제안이 만료됐어요.",
+          { tab: "market", sub: "offers" });
       }
     });
     state.listings = (state.listings || []).filter(function (listing) {
@@ -11871,6 +12617,8 @@ input, select, textarea { font-size: 16px; }
         var mine = currentSword();
         if (mine && mine.id === listing.sword.id) mine.listedPriceUsd = null;
         addLog("내 매물 만료: " + listing.sword.name);
+        pushNotification("listing", "분양 등록이 만료됐어요 · " + listing.sword.name,
+          "다시 등록하거나 진화에 도전할 수 있어요.", null);
       }
       delete state.watchlist[listing.id];
       return false;
@@ -11961,10 +12709,16 @@ input, select, textarea { font-size: 16px; }
     addLog("에스크로 구매 완료: +" + cat.level + " " + cat.name + " · -" +
       solText(purchaseFee.buyerTotal) + " (호가 " + solText(priceUsd) +
       " + 테이커 수수료 2% " + solText(purchaseFee.takerFee) + ")");
+    pushNotification("trade",
+      (type === "offer" ? "오퍼 수락 · 체결 완료" : "즉시구매 체결 완료") +
+        " · +" + cat.level + " " + cat.name,
+      solText(purchaseFee.buyerTotal) + " 결제 · 판매자 " + listing.seller +
+        (purchaseDestination === "trophy" ? " · 트로피 선반으로 들어갔어요." : " · 내 고양이가 됐어요."),
+      { tab: "market", sub: "activity" });
     setResult(cat.name + (purchaseDestination === "trophy"
       ? " 트로피 구매 완료! 활성 슬롯이 비면 활성화해 진화에 도전할 수 있어요."
       : " 입양 완료! 에스크로 정산이 끝났어요.") +
-      " 진화에 도전한 뒤에야 다시 등록할 수 있습니다.", "ok");
+      " 진화에 도전한 뒤에야 다시 등록할 수 있습니다. " + voiceLine(cat, "bought"), "ok");
     closeDialog("nft-dialog"); closeDialog("offer-dialog");
     render();
     animateForge("anim-mint");
@@ -12005,7 +12759,15 @@ input, select, textarea { font-size: 16px; }
     addLog("분양 체결: +" + sword.level + " " + sword.name + " · 호가 " + solText(sale.price) +
       " - 로열티 1% " + solText(sale.royalty) +
       " = 실수령 " + solText(sale.net) + " (" + buyerName + " · 메이커 수수료 0%)");
-    setResult(sword.name + " 분양 성공! 새 집으로 떠났고 정산이 완료됐어요.", "ok");
+    pushNotification("trade",
+      (type === "offer" ? "오퍼 수락 · 분양 체결" : type === "bid" ? "입찰 수락 · 분양 체결"
+        : type === "auction" ? "경매 낙찰 · 분양 체결" : "분양 체결") +
+        " · +" + sword.level + " " + sword.name,
+      buyerName + " 님이 데려갔어요 · 실수령 " + solText(sale.net) +
+        " (호가 " + solText(sale.price) + " - 로열티 1%)",
+      { tab: "market", sub: "activity" });
+    setResult(sword.name + " 분양 성공! 새 집으로 떠났고 정산이 완료됐어요. " +
+      voiceLine(sword, "sold"), "ok");
     state.sword = null;
     render();
     return true;
@@ -12030,7 +12792,9 @@ input, select, textarea { font-size: 16px; }
     }
     pushNotification("offer", "새 오퍼 " + count + "건 도착",
       "+" + listing.sword.level + " " + listing.sword.name +
-      " 매물에 오퍼가 들어왔어요. 마켓 Offers 탭에서 확인하세요.");
+      " 매물에 오퍼가 들어왔어요. 마켓 오퍼 탭에서 확인하세요. " +
+      voiceLine(listing.sword, "offerReceived"),
+      { tab: "market", sub: "offers" });
   }
 
   /* ----- 등록 다이얼로그: 가격·기간·방식 자유 설정 ----- */
@@ -12169,13 +12933,18 @@ input, select, textarea { font-size: 16px; }
         simulateIncomingOffers(listing);
         addLog("분양 등록: +" + sword.level + " " + sword.name + " · " + solText(price) +
           " (" + (type === "auction" ? "경매" : "즉시구매") + ", " + days + "일)");
-        setResult("등록 완료! 유저 오퍼가 도착했어요. 마켓의 Offers 탭에서 확인하세요.", "ok");
+        pushNotification("listing", "분양 등록 완료 · +" + sword.level + " " + sword.name,
+          solText(price) + "에 등록했어요. 오퍼가 도착하면 알려드릴게요.",
+          { tab: "market", sub: "offers" });
+        setResult("등록 완료! 유저 오퍼가 도착했어요. 마켓의 오퍼 탭에서 확인하세요. " +
+          voiceLine(sword, "list"), "ok");
       }
       closeDialog("list-dialog");
       marketSubTab = "offers";
       render();
       document.getElementById("panel-market").scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    applyLanguage(dialog);
     if (dialog.showModal) dialog.showModal();
     else dialog.setAttribute("open", "");
   }
@@ -12262,6 +13031,9 @@ input, select, textarea { font-size: 16px; }
           priceSol: Math.round(priceSolInput * 1e6) / 1e6, at: Date.now() });
         setListingPrice(listing, price);
         pushActivity("offer", "Bid 경매 입찰 · " + s.name + " · 나", price);
+        pushNotification("bid", "경매 입찰을 보냈어요 · +" + s.level + " " + s.name,
+          solText(price) + " 예치 · 현재 최고 입찰자예요.",
+          { tab: "market", sub: "auctions" });
         addLog("경매 입찰 예치: " + s.name + " · " + solText(price));
         setResult("입찰 완료! 현재 최고 입찰자예요. " + timeLeft(listing.expiresAt), "ok");
         closeDialog("offer-dialog");
@@ -12284,6 +13056,10 @@ input, select, textarea { font-size: 16px; }
             state.balance += usdToSol(price); // 상회 입찰 시 내 예치금 반환
             addLog("상회 입찰 발생: " + s.name + " · " + rival.name + " " + solText(rivalBid) +
               " · 내 예치금 반환");
+            pushNotification("bid", "상회 입찰을 당했어요 · " + s.name,
+              rival.name + " 님이 " + solText(rivalBid) +
+                "로 입찰했어요. 내 예치금은 반환됐습니다.",
+              { tab: "market", sub: "auctions" });
             setResult(rival.name + " 님이 " + solText(rivalBid) +
               "로 상회 입찰했어요. 내 예치금은 반환됐습니다.", "warn");
             render();
@@ -12313,6 +13089,10 @@ input, select, textarea { font-size: 16px; }
         expiresAt: offerRecord.expiresAt, status: response.result
       });
       pushActivity("offer", "Offer 오퍼 · " + s.name + " · 나", price);
+      pushNotification("offer", "오퍼를 보냈어요 · +" + s.level + " " + s.name,
+        listing.seller + " 님에게 " + solText(price) +
+          " 제안 · 제안금은 에스크로에 예치됐어요.",
+        { tab: "market", sub: "offers" });
       if (response.result === "accept") {
         addLog("오퍼 수락: " + s.name + " · " + solText(price));
         if (!executePurchase(listing, price, "offer", price, priceSolInput)) {
@@ -12323,19 +13103,27 @@ input, select, textarea { font-size: 16px; }
         }
       } else if (response.result === "counter") {
         addLog("오퍼 역제안: " + s.name + " · 판매자 제안 " + solText(response.counterUsd));
+        pushNotification("offer", "역제안이 도착했어요 · +" + s.level + " " + s.name,
+          listing.seller + " 님이 " + solText(response.counterUsd) +
+            "를 제안했어요. 오퍼 탭에서 수락할 수 있어요.",
+          { tab: "market", sub: "offers" });
         setResult(listing.seller + " 님이 " + solText(response.counterUsd) +
-          "를 역제안했어요. Offers 탭에서 수락할 수 있습니다.", "warn");
+          "를 역제안했어요. 오퍼 탭에서 수락할 수 있습니다.", "warn");
         closeDialog("offer-dialog");
         marketSubTab = "offers";
         render();
       } else {
         state.balance += priceSolInput; // 거절 시 예치 반환
         addLog("오퍼 거절: " + s.name + " · " + solText(price) + " · 예치 반환");
+        pushNotification("offer", "오퍼가 거절됐어요 · +" + s.level + " " + s.name,
+          "예치금 " + solText(price) + "가 잔액으로 반환됐어요.",
+          { tab: "market", sub: "offers" });
         setResult("판매자가 오퍼를 거절했어요. 예치금은 반환됐습니다.", "warn");
         closeDialog("offer-dialog");
         render();
       }
     });
+    applyLanguage(dialog);
     if (dialog.showModal) dialog.showModal();
     else dialog.setAttribute("open", "");
   }
@@ -12410,6 +13198,9 @@ input, select, textarea { font-size: 16px; }
         recordTrade(cat, bidUsd, listing.seller, listing.sellerWallet, "나", MY_WALLET, "auction");
         recordCollection(cat);
         addLog("경매 낙찰: " + cat.name + " · " + solText(bidUsd));
+        pushNotification("trade", "경매 낙찰 · +" + cat.level + " " + cat.name,
+          solText(bidUsd) + "에 낙찰받았어요.",
+          { tab: "market", sub: "activity" });
         setResult("경매 낙찰! " + cat.name +
           (auctionDestination === "trophy"
             ? "이(가) 트로피 선반으로 들어갔어요."
@@ -12448,6 +13239,8 @@ input, select, textarea { font-size: 16px; }
       state.listings = state.listings.filter(function (l) { return l.sellerWallet !== MY_WALLET; });
       pushActivity("cancel", "Delisted 등록 취소 · " + sword.name + " · 나", null);
       addLog("분양 등록 취소: " + sword.name);
+      pushNotification("listing", "분양 등록을 취소했어요 · " + sword.name,
+        "이제 다시 진화에 도전할 수 있어요.", null);
       setResult("등록을 취소했어요. 이제 진화할 수 있습니다.", "ok");
       render();
       return;
@@ -12604,6 +13397,8 @@ input, select, textarea { font-size: 16px; }
         state.listings = state.listings.filter(function (l) { return l.sellerWallet !== MY_WALLET; });
         pushActivity("cancel", "Delisted 등록 취소 · " + listedSword.name + " · 나", null);
         addLog("분양 등록 취소: " + listedSword.name);
+        pushNotification("listing", "분양 등록을 취소했어요 · " + listedSword.name,
+          "이제 다시 진화에 도전할 수 있어요.", null);
         setResult("등록을 취소했어요. 이제 진화할 수 있습니다.", "ok");
         render();
       }
@@ -12623,6 +13418,9 @@ input, select, textarea { font-size: 16px; }
           ((myBid.quantity || 1) - (myBid.filled || 0));
         myBid.status = "cancelled";
         state.balance += refundSol;
+        pushNotification("bid", "입찰을 취소했어요",
+          "예치금 " + solText(refundUsd) + "가 잔액으로 반환됐어요.",
+          { tab: "market", sub: "bids" });
         addLog("입찰 취소·예치 반환: " + solText(refundUsd));
         setResult("입찰을 취소하고 예치금 " + solText(refundUsd) + "를 반환받았어요.", "ok");
         render();
@@ -12666,6 +13464,9 @@ input, select, textarea { font-size: 16px; }
       if (rej && rej.status === "open") {
         rej.status = "rejected";
         addLog("오퍼 거절: " + rej.from + " · " + solText(G.bidPriceUsd(rej, solPriceUsd)));
+        pushNotification("offer", "오퍼를 거절했어요 · " + rej.catName,
+          rej.from + " 님의 " + solText(G.bidPriceUsd(rej, solPriceUsd)) + " 제안을 거절했어요.",
+          { tab: "market", sub: "offers" });
         render();
       }
       return;
@@ -12946,6 +13747,15 @@ input, select, textarea { font-size: 16px; }
   if (!state.log.length) {
     addLog("MEOWTATION 시작 — 고양이를 입양해 진화를 시작하세요");
   }
+  // v28: 오랜만에 접속하면 고양이가 먼저 반긴다(12시간 이상 공백).
+  if (!state.voice) state.voice = { recent: [], lastVisitAt: 0 };
+  var lastVisitAt = state.voice.lastVisitAt || 0;
+  state.voice.lastVisitAt = Date.now();
+  if (lastVisitAt && Date.now() - lastVisitAt > 12 * 3600e3 && currentSword()) {
+    setTimeout(function () {
+      if (currentSword()) setResult(voiceLine(currentSword(), "returnVisit"), "ok");
+    }, 600);
+  }
   if (state.ops && !state.ops.notifications.length) {
     pushNotification("info", "MEOWTATION에 오신 걸 환영해요",
       "고양이를 입양해 별사탕으로 진화시키고, 원하면 마켓에 분양 등록해 보세요. 오퍼와 가격 알림은 여기에 쌓입니다.");
@@ -12968,6 +13778,15 @@ input, select, textarea { font-size: 16px; }
   // 기록·운영 패널 액션: 알림 읽음 (이벤트 위임)
   var opsPanelEl = document.querySelector(".ops-panel");
   if (opsPanelEl) opsPanelEl.addEventListener("click", function (event) {
+    var gotoBtn = event.target.closest("[data-noti-goto]");
+    if (gotoBtn) {
+      var target = null;
+      state.ops.notifications.forEach(function (n) {
+        if (n.id === gotoBtn.getAttribute("data-noti-goto")) { target = n; n.read = true; }
+      });
+      if (target) gotoNotification(target.goto);
+      return;
+    }
     var readBtn = event.target.closest("[data-noti-read]");
     var readAllBtn = event.target.closest("[data-noti-read-all]");
     if (readBtn) {
@@ -12993,6 +13812,57 @@ input, select, textarea { font-size: 16px; }
     state.preferences.onboardingSeen = true;
     onboardingForcedOpen = false;
     save();
+  }
+  // 상단 헤더 접기: 기본 접힘(고양이 무대 우선), 상태 저장.
+  (function initHudToggle() {
+    var bar = document.getElementById("hud-bar");
+    var toggle = document.getElementById("hud-toggle");
+    if (!bar || !toggle) return;
+    var KEY = "meowtation-hud-collapsed";
+    var collapsed = true;
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "0") collapsed = false;
+      else if (saved === "1") collapsed = true;
+    } catch (e) { /* 무시 */ }
+    function apply() {
+      bar.classList.toggle("hud-collapsed", collapsed);
+      toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      toggle.setAttribute("aria-label",
+        collapsed ? t("Expand menu", "메뉴 펼치기") : t("Collapse menu", "메뉴 접기"));
+      var icon = toggle.querySelector(".hud-toggle-icon");
+      if (icon) icon.textContent = collapsed ? "▾" : "▴";
+    }
+    toggle.addEventListener("click", function () {
+      collapsed = !collapsed;
+      try { localStorage.setItem(KEY, collapsed ? "1" : "0"); } catch (e) { /* 무시 */ }
+      apply();
+    });
+    apply();
+  })();
+  var voiceEl = document.getElementById("cat-voice");
+  if (voiceEl) voiceEl.addEventListener("click", function () {
+    var sword = currentSword();
+    if (!sword) return;
+    voiceBubbleCache = {
+      key: sword.id + ":" + sword.level + ":" + currentLanguage(),
+      text: voiceLine(sword, "idle"), at: Date.now()
+    };
+    voiceEl.textContent = voiceBubbleCache.text;
+    save();
+  });
+  var toastEl = document.getElementById("toast");
+  if (toastEl) toastEl.addEventListener("click", function () {
+    var goto = toastGoto;
+    toastEl.classList.remove("show"); toastEl.hidden = true; toastGoto = null;
+    if (goto) gotoNotification(goto);
+  });
+  if (els["forge-result"]) {
+    els["forge-result"].addEventListener("click", function () {
+      if (resultTimer) clearTimeout(resultTimer);
+      els["forge-result"].className = "forge-result";
+      els["forge-result"].textContent = "";
+    });
   }
   if (els["language-btn"]) {
     els["language-btn"].addEventListener("click", function () {
@@ -13230,7 +14100,8 @@ input, select, textarea { font-size: 16px; }
           if (graduationBox) graduationBox.scrollIntoView({ block: "center" });
         }
       }
-    } else if (demo === "profile" || demo === "share" || demo === "reveal" || demo === "ceremony") {
+    } else if (demo === "profile" || demo === "share" || demo === "reveal" || demo === "ceremony" ||
+        demo === "voice-adopt" || demo === "voice-success" || demo === "voice-sulk" || demo === "voice-graduate") {
       var demoCat = currentSword() || sampleCat(
         "demo-savannah-v12", "Savannah 사바나", demo === "reveal" ? 0 : 11);
       demoCat.customName = demoCat.customName || "Mochi";
@@ -13249,7 +14120,30 @@ input, select, textarea { font-size: 16px; }
           { type: "evolve", from: 10, to: 11, outcome: "success", at: Date.now() - 86400e3 }
         ];
       }
-      if (demo === "profile") openProfile(demoCat);
+      if (demo.indexOf("voice-") === 0) {
+        var voiceDemoCat = demo === "voice-graduate"
+          ? Object.assign({}, demoCat, { level: 15 })
+          : demo === "voice-adopt" ? Object.assign({}, demoCat, { level: 0, attempts: 0 })
+          : demoCat;
+        state.sword = voiceDemoCat;
+        recordCollection(voiceDemoCat);
+        save(); render();
+        if (demo === "voice-adopt") {
+          setResult("입양! " + voiceLine(voiceDemoCat, "adopt"), "ok");
+        } else if (demo === "voice-success") {
+          setResult("진화 성공! +10 → +11 · " + voiceLine(voiceDemoCat, "successHigh"), "ok");
+          animateForge("anim-success"); spawnParticles("success", voiceDemoCat);
+        } else if (demo === "voice-sulk") {
+          setResult("삐짐 · +11 그대로예요 · " + voiceLine(voiceDemoCat, "sulkStreak"), "warn");
+          animateForge("anim-maintain");
+        } else {
+          setResult("졸업 성공! +14 → +15 · " + voiceLine(voiceDemoCat, "graduate"), "ok");
+          animateForge("anim-success"); spawnParticles("success", voiceDemoCat);
+          showPillar("success");
+        }
+        applyLanguage(document.body);
+      }
+      else if (demo === "profile") openProfile(demoCat);
       else if (demo === "share") openShareCard(demoCat);
       else if (demo === "reveal") {
         openAdoptionReveal(demoCat);
@@ -13263,7 +14157,7 @@ input, select, textarea { font-size: 16px; }
           '<div class="sword-name">+' + demoCat.level +
           ' <span data-preserve-lang="1">' + esc(displayCatName(demoCat)) + '</span></div>' +
           '<div class="cat-title">' + G.evolutionTitle(demoCat.level) + '</div>';
-        setResult(t("EVOLVE success! +10 → +11 · ", "EVOLVE 성공! +10 → +11 · ") +
+        setResult(t("Evolve success! +10 → +11 · ", "진화 성공! +10 → +11 · ") +
           ceremonyProfile(demoCat, "success").message, "ok");
         animateForge("anim-success");
         spawnParticles("success", demoCat);
