@@ -1,0 +1,67 @@
+MEOWTATION 냥진화 알파 피드백 v26 / Alpha Feedback v26
+
+익명 양식입니다. 이름, 이메일, 전화번호, 지갑 주소, 시드 문구, 개인키를 적지 마세요.
+This form is anonymous. Do not include your name, email, phone number, wallet address, seed phrase, or private key.
+
+점수는 1~5점으로 적어주세요. 1=전혀 아니다, 3=보통, 5=매우 그렇다.
+Use a 1–5 scale: 1 = strongly disagree, 3 = neutral, 5 = strongly agree.
+
+[기본 정보 / Basics]
+- 사용 언어 / Language used:
+- 기기 종류 / Device type (phone / tablet / desktop):
+- 브라우저 / Browser:
+- 플레이 시간 / Play time:
+- 도달한 최고 단계 / Highest level reached:
+- 고양이 분류와 품종 / Cat category and breed:
+- 가출 경험 여부 / Did a cat run away? (yes/no):
+
+[점수 / Scores]
+1. 첫 화면에서 무엇을 해야 하는지 바로 이해됐다. / I immediately understood what to do on the first screen.
+   점수 / Score:
+2. 입양 과정이 재미있었다. / Adoption was fun.
+   점수 / Score:
+3. 진화 버튼을 누르기 전 긴장감이 있었다. / I felt tension before pressing Evolve.
+   점수 / Score:
+4. 성공·삐짐·가출 결과가 명확하게 이해됐다. / Success, sulk, and ran-away outcomes were clear.
+   점수 / Score:
+5. 삐짐이 반복돼도 다시 도전하고 싶었다. / I wanted to try again after repeated sulking.
+   점수 / Score:
+6. 가출했을 때의 좌절감이 감당할 만했다. / Runaway frustration felt acceptable.
+   점수 / Score:
+7. 고양이 외형이 귀엽고 자연스러웠다. / The cat looked cute and natural.
+   점수 / Score:
+8. 수염이 자연스러웠다. / The whiskers looked natural.
+   점수 / Score:
+9. 머리·몸·다리·꼬리 무늬가 하나의 고양이처럼 이어졌다. / Head, body, leg, and tail markings felt like one coherent cat.
+   점수 / Score:
+10. 눈 색상과 털 색상 조합이 잘 어울렸다. / Eye and coat colors matched well.
+    점수 / Score:
+11. 단계가 오를 때 외형 차이가 충분히 보였다. / Appearance changes between levels were clear enough.
+    점수 / Score:
+12. 고양이마다 꾸밈 정도와 스타일 차이가 느껴졌다. / Styling amount and style varied between cats.
+    점수 / Score:
+13. 돈 표시가 거부감 없이 필요한 만큼만 보였다. / Money was shown only as much as needed, without feeling off-putting.
+    점수 / Score:
+14. 마켓 카드와 가격 표시를 이해할 수 있었다. / Market cards and price displays were understandable.
+    점수 / Score:
+15. 분양·오퍼·입찰 흐름을 이해할 수 있었다. / Listing, offer, and bid flows were understandable.
+    점수 / Score:
+16. +15 졸업 개념이 이해됐다. / I understood graduation at +15.
+    점수 / Score:
+17. 도감과 기록을 다시 보고 싶었다. / I wanted to revisit the Catdex and records.
+    점수 / Score:
+18. 전체적으로 다시 플레이하고 싶다. / Overall, I want to play again.
+    점수 / Score:
+
+[자유 서술 / Open feedback]
+- 가장 재미있었던 순간 / Most fun moment:
+- 가장 헷갈렸던 부분 / Most confusing part:
+- 가장 아쉬웠던 부분 / Most disappointing part:
+- 가출했을 때 어떤 기분이었나요? / How did running away feel?
+- 외형에서 이상하게 보인 부분(수염·무늬·눈색·꼬리·장식 등) / Anything visually odd (whiskers, markings, eye color, tail, accessories, etc.):
+- 돈 표시가 과하거나 부족하게 느껴진 화면 / Screens where money felt excessive or unclear:
+- 마켓에서 이해하기 어려웠던 용어나 흐름 / Market terms or flows that were hard to understand:
+- 꼭 추가됐으면 하는 기능 / Feature you most want added:
+- 꼭 제거하거나 줄였으면 하는 요소 / Element you most want removed or reduced:
+- 친구에게 이 게임을 한 문장으로 설명한다면 / Describe the game to a friend in one sentence:
+- 기타 의견 / Other comments:

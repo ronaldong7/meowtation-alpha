@@ -1,0 +1,30 @@
+MEOWTATION 냥진화 버그 리포트 v26 / Bug Report v26
+
+이름, 이메일, 전화번호, 지갑 주소, 시드 문구, 개인키를 적지 마세요.
+Do not include your name, email, phone number, wallet address, seed phrase, or private key.
+
+- 제목 / Title:
+- 발생 날짜와 시간 / Date and time:
+- 게임 버전 / Game version: v26
+- 사용 언어 / Language:
+- 기기 / Device:
+- 운영체제 / Operating system:
+- 브라우저와 버전 / Browser and version:
+- 화면 크기 또는 가로/세로 / Screen size or orientation:
+- 고양이 분류·품종·단계 / Cat category, breed, and level:
+- 발생한 화면 / Screen where it happened:
+
+[재현 순서 / Steps to reproduce]
+1.
+2.
+3.
+
+- 예상 결과 / Expected result:
+- 실제 결과 / Actual result:
+- 반복 발생 여부 / Does it happen every time? (always / sometimes / once):
+- 새로고침 후에도 발생하는지 / Does it persist after refresh?:
+- 스크린샷 첨부 여부 / Screenshot attached? (yes/no):
+- 기타 / Other notes:
+
+스크린샷에 개인정보나 지갑 정보가 보이면 가리고 보내주세요.
+Cover any personal or wallet information visible in screenshots before sending them.
