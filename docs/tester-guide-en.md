@@ -132,12 +132,16 @@ Try one or more of these if you have time:
 
 - Listings, sellers, offers, bids, sales, owners, and pool funds are simulated.
 - Your current cat is not a real NFT and is stored only in the browser.
-- The Devnet program has not been deployed yet.
-- The external-market gate is closed, so real external listing and trading are unavailable.
-- NFT metadata is locally hash-pinned but not uploaded yet.
+- The Devnet program is deployed, its Config/collection are
+  initialized, and a smoke test (test mint, evolution, in-game listing
+  and purchase transfer) has passed. Minting, the liquidity pool, and
+  the external-market gate are currently closed, and this alpha stays
+  guest-mode simulated data with no real assets.
+- NFT metadata is served by an HTTPS gateway with the manifest hash
+  pinned on-chain (verified state: `pinned`).
 - Displayed SOL prices are for presentation only and are not real payment prices.
 - Clearing browser storage may erase progress.
 
 ## Sending feedback
 
-Use the **Alpha feedback** template via [GitHub Issues](../../../issues/new/choose), or copy and complete `docs/feedback-form-ko-en.txt` and paste it into an issue. Do not include personal information. For bugs, use the **Bug report** template or `docs/bug-report-ko-en.txt` and attach a screenshot if possible. Cover any personal or wallet information visible in screenshots before sending them.
+Use the **Alpha feedback** template via [GitHub Issues](https://github.com/ronaldong7/meowtation-alpha/issues/new/choose), or copy and complete `docs/feedback-form-ko-en.txt` and paste it into an issue. Do not include personal information. For bugs, use the **Bug report** template or `docs/bug-report-ko-en.txt` and attach a screenshot if possible. Cover any personal or wallet information visible in screenshots before sending them.
