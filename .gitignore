@@ -1,0 +1,23 @@
+# Secrets — never commit
+.env
+.env.*
+*.key
+*.pem
+*keypair*.json
+id_rsa*
+id_ed25519*
+
+# Build / tooling output
+target/
+node_modules/
+.tools/
+*.so
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
