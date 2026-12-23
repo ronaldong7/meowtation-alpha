@@ -23,7 +23,7 @@ English: [README.md](README.md)
 
 ## 알파 플레이 방법
 
-- **GitHub Pages에서:** 저장소의 Pages 사이트 루트를 열고 **알파 플레이**
+- **GitHub Pages에서:** <https://ronaldong7.github.io/meowtation-alpha/> 를 열고 **알파 플레이**
   버튼을 누르세요. 랜딩 페이지가 [`play/`](play/)로 연결되며, 게스트 모드
   빌드가 브라우저에서 바로 실행됩니다.
 - **로컬 복사본에서:** [`play/index.html`](play/index.html)을 여세요.
@@ -68,9 +68,14 @@ English: [README.md](README.md)
 
 - 매물·판매자·오퍼·입찰·체결·보유자·풀 자금은 모의 데이터이며,
   알파 고양이는 실제 NFT가 아니고 브라우저에만 저장됩니다.
-- Solana Devnet 프로그램은 아직 배포되지 않았습니다. 온체인 민팅·
-  진화·정산은 이 알파에 포함되지 않습니다.
-- NFT 메타데이터는 로컬 해시 고정 단계이며 아직 업로드되지 않았습니다.
+- Solana Devnet 프로그램은 **배포 완료**됐고 Config·컬렉션도
+  초기화됐습니다. 테스트 민팅, 진화 +0→+1, 인게임 분양·구매 이전,
+  정품 검증, 재등록 제한·직접 전송 차단까지 Devnet 스모크 테스트를
+  통과했습니다. 다만 현재 민팅·유동성 풀·외부 마켓은 **닫힌
+  상태**이며, 이 알파 빌드 자체는 게스트 모드 모의 데이터로 실제
+  자산을 민팅하거나 거래하지 않습니다.
+- NFT 메타데이터는 결정적 HTTPS 게이트웨이로 서빙되며 매니페스트
+  해시가 온체인에 고정돼 검증 상태 `pinned`를 확인했습니다.
 - 화면의 SOL 가격은 표시용이며 실제 결제 가격이 아닙니다.
 - 품종 설명 등 긴 설명문은 일부 언어에서 아직 완전 번역되지 않았습니다.
 
@@ -82,7 +87,7 @@ English: [README.md](README.md)
 - [피드백 양식(KO/EN)](docs/feedback-form-ko-en.txt) — 익명 양식이며
   개인정보를 적지 마세요.
 - [버그 리포트 양식(KO/EN)](docs/bug-report-ko-en.txt)
-- **권장:** [GitHub 이슈 열기](../../issues/new/choose)에서 **Alpha feedback**
+- **권장:** [GitHub 이슈 열기](https://github.com/ronaldong7/meowtation-alpha/issues/new/choose)에서 **Alpha feedback**
   또는 **Bug report** 템플릿을 사용하세요.
 
 피드백 활용 방식은 [CONTRIBUTING.md](CONTRIBUTING.md), 안전·신고 안내는

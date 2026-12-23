@@ -24,7 +24,7 @@ the core loop, the art, and the market UI before any on-chain launch.
 
 ## Play the alpha
 
-- **On GitHub Pages:** open the repository's Pages site root, then choose
+- **On GitHub Pages:** open <https://ronaldong7.github.io/meowtation-alpha/> and choose
   **Play the alpha**. The landing page links to [`play/`](play/), where the
   guest-mode build runs directly in your browser.
 - **From a local copy:** open [`play/index.html`](play/index.html) — a single
@@ -70,9 +70,15 @@ Spanish; English otherwise) and lets you switch manually.
 
 - Listings, sellers, offers, bids, sales, owners, and pool funds are
   simulated; alpha cats are not real NFTs and live only in your browser.
-- The Solana Devnet program is not deployed yet; on-chain minting,
-  evolution, and settlement are not part of this alpha.
-- NFT metadata is hash-pinned locally but not uploaded yet.
+- The Solana Devnet program **is deployed** and its Config/collection are
+  initialized. A Devnet smoke test (test mint, evolution +0 → +1,
+  in-game listing and purchase transfer, authenticity verification,
+  relist and direct-transfer blocking) has passed. However, minting,
+  the liquidity pool, and the external-market gate are currently
+  **closed**, and this alpha build itself stays guest-mode simulated
+  data — it does not mint or trade real assets.
+- NFT metadata is served by a deterministic HTTPS gateway with the
+  manifest hash pinned on-chain (verified state: `pinned`).
 - Displayed SOL prices are for presentation only, not payment quotes.
 - Long breed descriptions are not yet fully translated in every language.
 
@@ -84,7 +90,7 @@ Spanish; English otherwise) and lets you switch manually.
 - [Feedback form (KO/EN)](docs/feedback-form-ko-en.txt) — anonymous;
   please do not include personal information.
 - [Bug report form (KO/EN)](docs/bug-report-ko-en.txt)
-- **Preferred:** [open a GitHub issue](../../issues/new/choose) using the
+- **Preferred:** [open a GitHub issue](https://github.com/ronaldong7/meowtation-alpha/issues/new/choose) using the
   **Alpha feedback** or **Bug report** template.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how feedback is used, and
