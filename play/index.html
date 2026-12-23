@@ -2199,39 +2199,39 @@ input, select, textarea { font-size: 16px; }
     programId: "8jEE68Zo7tnGoSuf6x6Bfc2VJtdEuVYcEj2LFfbFt8wi",
     configPda: "F6t3ieQoV2TLS7LxeKYygTBFUDFngCT7mAWaPw9jYe45",
     mplCoreProgramId: "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
-    programDeployed: false, // 런타임 RPC 조회가 최종 기준. Devnet 배포 전 상태
-    // v20 Devnet 배포 준비 스냅샷(2026-12-23 확인). 잔액·배포 여부는
+    programDeployed: true, // 런타임 RPC 조회가 최종 기준. 2026-12-23 Devnet 배포 완료
+    // Devnet 배포 스냅샷(2026-12-23 확인). 잔액·배포 여부는
     // 런타임 RPC 조회가 최종 기준이며, 아래 수치는 배포 비용 산정용이다.
     deployWalletAddress: "J1XGkC9e3C96chHVAatznPDanHG139gicZE853hed3Es",
-    devnetRequiredSol: 5, // 배포 rent 약 2.62 + IDL 약 0.19 + 초기화·스모크·재시도 여유
-    devnetBinaryBytes: 1064648, // 프로덕션 SBF(mock-vrf 제외) 크기
-    devnetProgramDataRentSol: 2.617222275,
-    devnetIdlRentSol: 0.1868111,
+    devnetRequiredSol: 4.3, // programdata rent + IDL rent + 초기화·스모크·재시도 여유
+    devnetBinaryBytes: 1171672, // 프로덕션 SBF(mock-vrf 제외) 크기
+    devnetProgramDataRentSol: 3.017500875,
+    devnetIdlRentSol: 0.236243375,
     oraoNetworkStateAddress: "5ER1oENnV4srxYdAynUfRzWeQCPQaqMiAp4VqyMbSqnK",
     oraoTreasuryAddress: "9ZTHWWZDpB36UFe1vszf2KEpt83vwi27jDqtHQ7NSXyR",
     explorerBase: "https://explorer.solana.com",
     nftStandard: "metaplex-core", // docs/metaplex-nft.md 참고
-    collectionAddress: null, // initialize_collection 성공 후 입력
+    collectionAddress: "5etQfn6YhPbUcMBGZ83bzeoqyoYZHRkjyDt1ncaa9cCJ", // 2026-12-24 Devnet initialize_collection 완료
     // v22 권한 분리: 실제 주소가 정해지기 전에는 null(미설정)이다.
     // 가짜 주소를 넣지 않으며, readiness()가 서명을 차단한다.
-    governanceAuthorityAddress: null, // Config.admin = 멀티시그 금고 예정
-    operatorAuthorityAddress: null, // 일상 운영 핫키 예정
-    guardianAuthorityAddress: null, // 긴급 정지 전용 키 예정
+    governanceAuthorityAddress: "J1XGkC9e3C96chHVAatznPDanHG139gicZE853hed3Es", // Devnet 리허설: 배포 지갑. 메인넷 전 멀티시그 금고로 이전
+    operatorAuthorityAddress: "ziVFx8mQWuYxFATjfce1XKcUw37Z7CXTKVPt1KbTxX6", // Devnet 리허설 운영자 키
+    guardianAuthorityAddress: "FJDwEhwchc3fF1wzg1ixwzQwHu2thMFaVKSTjCVXWJPz", // Devnet 리허설 가디언 키
     governanceTimelockSlots: 432000, // 확정 기본값: Config 거버넌스 48시간
     upgradeAuthorityAddress: null, // BPF upgrade authority = 별도 2-of-3 멀티시그 금고 예정
     upgradeTimelockHours: 72, // 확정값: Squads 업그레이드 timelock 72시간
-    treasuryAddress: null, // Config.treasury와 동일해야 함
-    royaltyReceiverAddress: null, // 확정 구성: treasury와 같은 금고, Config.royalty_receiver와 동일해야 함
-    metadataBaseUri: null,
-    metadataManifestHash: null, // 실제 확정 매니페스트 게시 후 SHA-256 hex (온체인 Config와 동일해야 함)
-    metadataManifestUri: null,
+    treasuryAddress: "8LzJFQHF21QDghNi9ShESsMgCPBiDSw38r5SUiFgEV5K", // Devnet 리허설 금고, Config.treasury와 동일
+    royaltyReceiverAddress: "8LzJFQHF21QDghNi9ShESsMgCPBiDSw38r5SUiFgEV5K", // 확정 구성: treasury와 같은 금고
+    metadataBaseUri: "https://meowtation-metadata.inuyasha1224.workers.dev/meowtation",
+    metadataManifestHash: "d44352f0d05fa94848379391556053c7908321628cc6013ddaa6bee807d041c1", // 온체인 Config와 동일
+    metadataManifestUri: "https://meowtation-metadata.inuyasha1224.workers.dev/meowtation/manifest.json",
     metadataRendererId: "meowtation-unified-cat-svg",
-    metadataRendererVersion: 2,
-    // v23 로컬 고정: 생성 규칙 draft 매니페스트 해시. 아직 업로드 전이며
+    metadataRendererVersion: 3,
+    // v25 로컬 고정: 생성 규칙 draft 매니페스트 해시. 아직 업로드 전이며
     // 온체인에 고정할 값이 아니다. scripts/metadata-manifest.js가 바뀌면
     // 이 값과 metadata-package/를 함께 갱신해야 한다(테스트가 대조한다).
     metadataLocalManifestHash: "d71fdee6e5db10516a22507ee0f4a9e698f7bde7a387f196f86121abd2f30b8b",
-    metadataStorageStatus: "local-manifest-pinned-not-uploaded",
+    metadataStorageStatus: "https-gateway-published-config-pinned-not-locked",
     metadataStoragePlan: "https deterministic gateway + Arweave/Irys permanent archive",
     // v24 외부 마켓 검증 게이트. 후보 주소가 공식 문서에 있다는 것과
     // Core 자산이 실제로 그 프로그램으로 체결·로열티 징수된다는 것은
@@ -2271,8 +2271,8 @@ input, select, textarea { font-size: 16px; }
     ],
     priceRefreshMs: 30000,
     features: {
-      // 실제 연결 상태와 일치시킨다: 프로그램 미배포·컬렉션 미초기화라
-      // 온체인 서명은 닫혀 있고 지갑은 조회 전용이다. readiness()가
+      // 실제 연결 상태와 일치시킨다: 프로그램은 배포됐지만 컬렉션
+      // 미초기화라 온체인 서명은 닫혀 있고 지갑은 조회 전용이다. readiness()가
       // 모두 통과한 뒤에만 true로 바꾼다.
       onchainMint: false,
       onchainEvolution: false,
@@ -2683,7 +2683,7 @@ input, select, textarea { font-size: 16px; }
       metadataLocalManifestHash: config.metadataLocalManifestHash || null,
       metadataManifestUri: config.metadataManifestUri || null,
       metadataRendererId: config.metadataRendererId || "meowtation-unified-cat-svg",
-      metadataRendererVersion: config.metadataRendererVersion || 2,
+      metadataRendererVersion: config.metadataRendererVersion || 3,
       metadataStorageStatus: config.metadataStorageStatus ||
         "local-manifest-pinned-not-uploaded",
       metadataStoragePlan: config.metadataStoragePlan || null,
@@ -2731,7 +2731,7 @@ input, select, textarea { font-size: 16px; }
   function authenticityChecklist(cat, config) {
     config = config || {};
     var officialReady = !!(config.collectionAddress && config.metadataBaseUri &&
-      config.metadataManifestHash && config.metadataRendererVersion === 2 &&
+      config.metadataManifestHash && config.metadataRendererVersion === 3 &&
       config.metadataStorageStatus === "final-manifest-published");
     var onchain = !!(cat && cat.onchainAssetAddress);
     function status(pass) {
@@ -10574,7 +10574,7 @@ input, select, textarea { font-size: 16px; }
       ? "배포 상태 조회 전"
       : devnet.programDeployed
         ? (devnet.collectionInitialized ? "프로그램·컬렉션 준비됨" : "프로그램 배포됨 · 컬렉션 초기화 필요")
-        : "프로그램 미배포 · Devnet 배포 상태 확인 필요";
+        : "프로그램 미배포 · Devnet faucet 차단 상태 확인 필요";
     // v20: 실제 Devnet RPC 조회 결과와 모의 알파 데이터를 구분해 표시한다.
     var pyth = devnet && devnet.pythFeed;
     var orao = devnet && devnet.oraoNetwork;
