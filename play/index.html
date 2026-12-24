@@ -1378,6 +1378,176 @@ html:not([lang="ko"]) .safety-ko { display: none; }
   .cat-voice { font-size: 13.5px; padding: 7px 13px; }
 }
 
+/* v29 진화 긴장감 연출: 어둠+스포트라이트 → 빛 모임 → 서스펜스 → 결과.
+   서스펜스 빛은 결과와 무관한 중립 버터빛 고정. 배너·카운트업은 하단. */
+.evo-dim {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  opacity: 0; transition: opacity .55s ease;
+  background: radial-gradient(ellipse 48% 44% at 50% 45%,
+    transparent 0 50%, rgba(30,42,74,.40) 76%, rgba(18,26,50,.74) 100%);
+}
+.cat-stage.evo-active .evo-dim { opacity: 1; }
+.cat-stage.evo-active.evo-result-success .evo-dim { opacity: 0; transition-duration: .45s; }
+.cat-stage.evo-active.evo-result-sulk .evo-dim { opacity: .32; }
+.cat-stage.evo-active.evo-result-runaway .evo-dim { opacity: .55; }
+.evo-beam {
+  position: absolute; left: 50%; top: -4%; bottom: 7%; width: 32%; z-index: 4;
+  transform: translateX(-50%) scaleX(.6); opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent,
+    rgba(251,232,176,.55) 30%, rgba(255,253,247,.9) 50%,
+    rgba(251,232,176,.55) 70%, transparent);
+  filter: blur(3px); transition: opacity .5s ease, transform .5s ease;
+}
+.cat-stage.evo-active .evo-beam { opacity: .55; }
+.cat-stage.evo-suspense .evo-beam {
+  opacity: .95; transform: translateX(-50%) scaleX(.36);
+  animation: evo-beam-pulse .46s ease-in-out infinite alternate;
+}
+@keyframes evo-beam-pulse {
+  from { opacity: .72; transform: translateX(-50%) scaleX(.33); }
+  to { opacity: 1; transform: translateX(-50%) scaleX(.42); }
+}
+.cat-stage.evo-result-success .evo-beam,
+.cat-stage.evo-result-sulk .evo-beam,
+.cat-stage.evo-result-runaway .evo-beam { opacity: 0; }
+.evo-ring {
+  position: absolute; left: 50%; bottom: 11%; width: 52%; height: 56px; z-index: 4;
+  transform: translateX(-50%) scale(.65); opacity: 0; pointer-events: none;
+  border: 3px solid rgba(242,205,126,.95); border-radius: 50%;
+  box-shadow: 0 0 18px rgba(242,205,126,.65), inset 0 0 14px rgba(242,205,126,.45);
+}
+.cat-stage.evo-pulse .evo-ring { animation: evo-ring-kf .58s ease-out; }
+@keyframes evo-ring-kf {
+  0% { opacity: .95; transform: translateX(-50%) scale(.6); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.3); }
+}
+.cat-stage.evo-suspense .evo-ring { animation: evo-ring-hold .9s ease-in-out infinite alternate; }
+@keyframes evo-ring-hold {
+  from { opacity: .35; transform: translateX(-50%) scale(.92); }
+  to { opacity: .7; transform: translateX(-50%) scale(1.02); }
+}
+.cat-stage.evo-suspense .cat-hero { animation: evo-tremble .3s ease-in-out infinite; }
+@keyframes evo-tremble {
+  0%, 100% { transform: translateX(-1.5px) scale(1.02); filter: brightness(1.1); }
+  50% { transform: translateX(1.5px) scale(1.035); filter: brightness(1.22); }
+}
+/* 별사탕 빛이 고양이로 모여든다 */
+.fx-stone {
+  left: 50%; top: 45%; color: var(--butter-deep);
+  text-shadow: 0 0 9px rgba(242,205,126,.95);
+  animation: evo-gather .95s ease-in forwards;
+}
+@keyframes evo-gather {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1) rotate(0deg); }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.22) rotate(200deg); }
+}
+/* 성공 금빛 폭발 / 삐짐 연기 */
+.fx-gold { color: #d9a441; text-shadow: 0 0 10px rgba(242,205,126,.95); }
+.fx-particle.fx-gold { animation-duration: 1.25s; }
+.fx-particle.fx-smoke { animation-duration: 1.7s; }
+.flash-success { --flash-color: rgba(217,164,65,.48); }
+.cat-stage.pillar-success .stage-pillar { animation-duration: 1.45s; }
+.anim-maintain { animation-duration: 1.15s; }
+.anim-destroy { animation-duration: 1.4s; }
+/* 가출: 문 쪽으로 새는 빛 */
+.evo-door {
+  position: absolute; right: 0; top: 16%; bottom: 0; width: 36%; z-index: 4;
+  opacity: 0; pointer-events: none; transition: opacity .6s ease;
+  background: linear-gradient(100deg, transparent 8%,
+    rgba(251,232,176,.34) 58%, rgba(255,243,205,.72) 100%);
+}
+.cat-stage.evo-result-runaway .evo-door { opacity: 1; }
+/* 단계 카운트업 pill: 무대 하단, 얼굴을 가리지 않음 */
+.evo-reveal {
+  position: absolute; left: 50%; bottom: 54px; z-index: 8;
+  display: flex; align-items: center; gap: 9px; white-space: nowrap;
+  transform: translate(-50%, 12px) scale(.85); opacity: 0; pointer-events: none;
+  padding: 7px 20px 8px; font-family: var(--font-game); font-weight: 900;
+  color: var(--ink); background: linear-gradient(180deg, #fff6d8, var(--butter));
+  border: 2.5px solid var(--ink); border-radius: 999px;
+  box-shadow: 3px 4px 0 rgba(30,42,74,.3), 0 0 26px rgba(242,205,126,.8);
+  transition: opacity .3s ease, transform .38s cubic-bezier(.2,1.5,.4,1);
+}
+.evo-reveal.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.evo-reveal-from { font-size: 20px; color: var(--ink-faint); }
+.evo-reveal-arrow { font-size: 18px; color: var(--coral-deep); }
+.evo-reveal-to { font-size: 36px; line-height: 1; color: #8a5a00; display: inline-block; }
+.evo-reveal-to.pop { animation: evo-count-pop .45s cubic-bezier(.2,1.8,.4,1); }
+@keyframes evo-count-pop {
+  0% { transform: scale(.6) rotate(-5deg); }
+  55% { transform: scale(1.45) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+.evo-reveal-title {
+  font-size: 13.5px; padding: 3px 12px; border-radius: 999px;
+  background: var(--ink); color: var(--butter);
+}
+.evo-reveal.is-graduation {
+  background: linear-gradient(180deg, #fffdf4, #f2cd7e);
+  box-shadow: 3px 4px 0 rgba(30,42,74,.3), 0 0 38px rgba(242,205,126,1);
+}
+.evo-reveal.is-graduation .evo-reveal-to { font-size: 42px; }
+/* 스킵: 우하단 작은 pill (배너 위, 얼굴과 겹치지 않음) */
+.evo-skip {
+  position: absolute; right: 12px; bottom: 54px; z-index: 9;
+  padding: 7px 16px; cursor: pointer;
+  font-family: var(--font-game); font-size: 13px; font-weight: 900;
+  color: #fff6e9; background: rgba(30,42,74,.78);
+  border: 2px solid rgba(255,246,233,.85); border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+.evo-skip[hidden] { display: none; }
+.evo-skip:active { transform: scale(.95); }
+@media (max-width: 720px) {
+  .evo-reveal { bottom: 50px; padding: 6px 16px 7px; gap: 7px; max-width: 94%; }
+  .evo-reveal-from { font-size: 17px; }
+  .evo-reveal-to { font-size: 30px; }
+  .evo-reveal.is-graduation .evo-reveal-to { font-size: 34px; }
+  .evo-reveal-title { font-size: 12px; padding: 2px 10px; }
+  .evo-skip { right: 10px; bottom: 50px; font-size: 12.5px; padding: 7px 14px; }
+  .evo-ring { width: 64%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evo-dim, .evo-beam, .evo-door, .evo-reveal { transition: none; }
+  .cat-stage.evo-suspense .evo-beam,
+  .cat-stage.evo-pulse .evo-ring,
+  .cat-stage.evo-suspense .evo-ring,
+  .cat-stage.evo-suspense .cat-hero,
+  .evo-reveal-to.pop { animation: none; }
+  .cat-stage.evo-active .evo-dim { opacity: .45; }
+  .cat-stage.evo-active.evo-result-success .evo-dim { opacity: 0; }
+}
+
+/* v29 다듬기: 배너는 최대 2줄 작은 pill, 카운트업은 배너 위, 빛기둥 완화 */
+.forge-result {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; max-width: min(92%, 520px);
+}
+.forge-result:empty { display: none; }
+.evo-reveal { bottom: 72px; }
+.evo-beam {
+  background: linear-gradient(90deg, transparent,
+    rgba(251,232,176,.42) 30%, rgba(255,253,247,.68) 50%,
+    rgba(251,232,176,.42) 70%, transparent);
+}
+.cat-stage.evo-suspense .evo-beam { opacity: .85; }
+@keyframes evo-beam-pulse {
+  from { opacity: .62; transform: translateX(-50%) scaleX(.33); }
+  to { opacity: .88; transform: translateX(-50%) scaleX(.42); }
+}
+/* 삐짐: 등 돌리고 축 처진 톤 */
+@keyframes cat-sulk-kf {
+  0% { transform: none; filter: none; }
+  35% { transform: scaleX(-1) translateX(8px) rotate(-2deg); filter: saturate(.72) brightness(.95); }
+  75% { transform: scaleX(-1) translateX(8px) translateY(5px) rotate(-2deg); filter: saturate(.72) brightness(.95); }
+  100% { transform: scaleX(-1) translateX(8px) translateY(4px) rotate(-2deg); filter: saturate(.78) brightness(.96); }
+}
+@media (max-width: 720px) { .evo-reveal { bottom: 68px; } }
+
+.forge-result { width: max-content; }
+
 </style>
 </head>
 <body>
@@ -1390,7 +1560,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 20 L10 6 L22 13 M36 20 L38 6 L26 13" fill="#f2cd7e" stroke="#5b3418" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="14" fill="#f7e3c0" stroke="#5b3418" stroke-width="2.4"/><circle cx="19" cy="26" r="2" fill="#2a1d2e"/><circle cx="29" cy="26" r="2" fill="#2a1d2e"/><path d="M22 31 Q24 33 26 31 M10 30 L4 28 M10 34 L4 35 M38 30 L44 28 M38 34 L44 35" stroke="#5b3418" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span>
         <div class="brand-text">
           <h1>MEOWTATION <span class="brand-ko">냥진화</span></h1>
-          <p class="subtitle">Playable Alpha v28 · Guest mode 게스트 모드 · 실제 자산이 아닙니다</p>
+          <p class="subtitle">Playable Alpha v29 · Guest mode 게스트 모드 · 실제 자산이 아닙니다</p>
         </div>
       </div>
       <div class="resource resource-main hud-balance"><span class="resource-label">Balance 잔액</span><strong id="stat-balance">0 SOL</strong></div>
@@ -1409,7 +1579,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     </div>
   </header>
 
-  <p class="alpha-safety" role="note" data-preserve-lang="1"><span class="safety-ko"><strong>알파 v28 · 게스트 모드</strong> — 실제 SOL·NFT가 아닙니다. 지갑 연결 불필요 · 시드 문구/개인키 입력 금지</span><span class="safety-en"><strong>Alpha v28 · Guest mode</strong> — Not real SOL or NFTs. No wallet required · Never enter a seed phrase or private key</span></p>
+  <p class="alpha-safety" role="note" data-preserve-lang="1"><span class="safety-ko"><strong>알파 v29 · 게스트 모드</strong> — 실제 SOL·NFT가 아닙니다. 지갑 연결 불필요 · 시드 문구/개인키 입력 금지</span><span class="safety-en"><strong>Alpha v29 · Guest mode</strong> — Not real SOL or NFTs. No wallet required · Never enter a seed phrase or private key</span></p>
 
   <main class="layout">
     <!-- 고양이 방 무대 -->
@@ -1690,6 +1860,12 @@ html:not([lang="ko"]) .safety-ko { display: none; }
           <p class="empty-title">The room is empty · 방이 비어 있어요</p>
           <p>Adopt a kitten to start evolving.<br>활성 고양이는 한 마리만 키울 수 있어요.</p>
         </div>
+        <div class="evo-dim" aria-hidden="true"></div>
+        <div class="evo-beam" aria-hidden="true"></div>
+        <div class="evo-ring" aria-hidden="true"></div>
+        <div class="evo-door" aria-hidden="true"></div>
+        <div id="evo-reveal" class="evo-reveal" aria-hidden="true"></div>
+        <button id="evo-skip" class="evo-skip" type="button" hidden>건너뛰기 Skip</button>
         <div id="forge-result" class="forge-result" role="status"></div>
       </div>
 
@@ -1838,7 +2014,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
   </main>
 
   <footer class="footer">
-    <p>Playable Alpha v28: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.</p>
+    <p>Playable Alpha v29: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.</p>
   </footer>
 </div>
 
@@ -9142,8 +9318,8 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     ["순손익", "Net"], ["냥도감 수집", "Catdex collection"], ["가출 기록", "Runaway memories"],
     ["집을 나간 고양이들의 추억", "Memories of cats that left home"], ["활동 기록", "Activity log"],
     ["게임 초기화", "Reset game"],
-    ["Playable Alpha v28: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.",
-      "Playable Alpha v28: cats, balances, listings, bids, and pool funds are simulated browser data, not real SOL, NFTs, or external-market trades. Play in guest mode; no wallet is required. Never enter a seed phrase or private key."],
+    ["Playable Alpha v29: 고양이·잔액·매물·입찰·풀 자금은 브라우저에만 저장되는 모의 데이터이며 실제 SOL·NFT·외부 마켓 거래가 아닙니다. 게스트 모드로 플레이하세요. 지갑 연결은 필요 없고, 시드 문구나 개인키를 절대 입력하지 마세요.",
+      "Playable Alpha v29: cats, balances, listings, bids, and pool funds are simulated browser data, not real SOL, NFTs, or external-market trades. Play in guest mode; no wallet is required. Never enter a seed phrase or private key."],
     ["NFT 상세", "NFT details"], ["닫기", "Close"], ["분양 등록", "List for rehome"],
     ["오퍼·입찰", "Offer / bid"], ["오퍼하기", "Make offer"], ["진화 확률표 전체", "All evolution odds"],
     ["진화 확률표", "Evolution odds"],
@@ -9557,6 +9733,16 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     el.title = t("Tap to hear another line", "탭하면 다른 한마디를 들려줘요");
   }
 
+  // 결과/도전 멘트는 말풍선에 고정해 배너가 커지지 않게 한다.
+  function setVoiceBubble(cat, text) {
+    if (!cat || !text) return;
+    voiceBubbleCache = {
+      key: cat.id + ":" + cat.level + ":" + currentLanguage(),
+      text: text, at: Date.now()
+    };
+    var el = document.getElementById("cat-voice");
+    if (el) { el.hidden = false; el.textContent = text; }
+  }
   function unreadNotificationCount() {
     return state.ops ? state.ops.notifications.filter(function (n) { return !n.read; }).length : 0;
   }
@@ -9958,6 +10144,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
    "market-filter", "market-sort", "market-search", "market-level", "market-maxprice",
    "forge-stage", "forge-fx", "forge-stones", "guide-steps", "hammer-arm", "forge-crack",
    "forge-sword", "forge-empty", "forge-info", "forge-odds", "forge-result", "forge-invested",
+   "evo-skip", "evo-reveal",
    "market-list", "log-list",
    "mint-btn", "enhance-btn", "sell-npc-btn", "list-btn", "sound-btn",
    "odds-btn", "odds-dialog", "odds-close", "odds-rarity", "odds-table-wrap",
@@ -11556,9 +11743,9 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     var layer = els["forge-fx"];
     layer.innerHTML = "";
     var conf = {
-      success: { n: 64, cls: "fx-spark", glyphs: ["✦", "✧", "★", "•"] },
+      success: { n: 88, cls: "fx-gold", glyphs: ["✦", "✧", "★", "•"] },
       mint: { n: 44, cls: "fx-spark", glyphs: ["✦", "✧", "★", "•"] },
-      maintain: { n: 12, cls: "fx-smoke", glyphs: ["○", "•", "…"] },
+      maintain: { n: 20, cls: "fx-smoke", glyphs: ["○", "•", "…"] },
       spark: { n: 20, cls: "fx-spark", glyphs: ["✦", "•", "✧"] },
       destroy: { n: 26, cls: "fx-shard", glyphs: ["♥", "★", "•"] }
     }[kind];
@@ -11585,7 +11772,8 @@ html:not([lang="ko"]) .safety-ko { display: none; }
       span.style.left = 42 + Math.random() * 16 + "%";
       span.style.top = 38 + Math.random() * 20 + "%";
       span.style.animationDelay = (Math.random() * 0.12) + "s";
-      span.style.fontSize = 10 + Math.random() * 16 + "px";
+      span.style.fontSize = (kind === "success" ? 14 : 10) +
+        Math.random() * (kind === "success" ? 20 : 16) + "px";
       layer.appendChild(span);
     }
     setTimeout(function () { layer.innerHTML = ""; }, 1100);
@@ -11617,6 +11805,27 @@ html:not([lang="ko"]) .safety-ko { display: none; }
   try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) { /* 무시 */ }
   var audioCtx = null;
   var masterGain = null;
+  var audioNodes = []; // 스킵 시 예약된 긴장음을 끊기 위한 추적
+  function trackAudio(src, gain) {
+    var rec = { src: src, gain: gain };
+    audioNodes.push(rec);
+    src.onended = function () {
+      var i = audioNodes.indexOf(rec);
+      if (i >= 0) audioNodes.splice(i, 1);
+    };
+  }
+  function cancelScheduledAudio() {
+    if (!audioCtx) return;
+    var now = audioCtx.currentTime;
+    audioNodes.slice().forEach(function (rec) {
+      try {
+        rec.gain.gain.cancelScheduledValues(now);
+        rec.gain.gain.setTargetAtTime(0.0001, now, 0.02);
+        rec.src.stop(now + 0.08);
+      } catch (e) { /* 이미 끝난 노드 */ }
+    });
+    audioNodes = [];
+  }
 
   function ensureAudio() {
     if (!soundOn) return null;
@@ -11643,6 +11852,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     gain.gain.setValueAtTime(vol || 0.2, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(gain); gain.connect(masterGain);
+    trackAudio(osc, gain);
     osc.start(t); osc.stop(t + dur + 0.02);
   }
 
@@ -11660,6 +11870,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     gain.gain.setValueAtTime(vol || 0.2, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(filter); filter.connect(gain); gain.connect(masterGain);
+    trackAudio(src, gain);
     src.start(t);
   }
 
@@ -11684,25 +11895,61 @@ html:not([lang="ko"]) .safety-ko { display: none; }
         tone(1500 + Math.random() * 1400, 0.12, "sine", 0.05, i * 0.07);
       }
     },
-    // 진화 성공: 반짝이는 아르페지오 + 야옹
-    success: function () {
-      [880, 1108.7, 1318.5, 1760, 2093].forEach(function (f, i) {
-        tone(f, 0.6, "sine", 0.14, i * 0.07);
-        tone(f * 2, 0.28, "sine", 0.035, i * 0.07);
+    // v29 심장박동: 낮고 부드러운 두 번의 쿵. 골골송과 같은 저역대.
+    heartbeat: function (beats, intervalMs) {
+      var gap = (intervalMs || 600) / 1000;
+      for (var i = 0; i < (beats || 3); i++) {
+        tone(58, 0.16, "sine", 0.3, i * gap, 44);
+        tone(52, 0.13, "sine", 0.2, i * gap + 0.15, 40);
+      }
+    },
+    // v29 긴장 상승음: 결과와 무관하게 같은 음색으로 천천히 오른다.
+    tension: function (level, durSec) {
+      var dur = Math.max(0.6, durSec || 1.6);
+      var top = 392 + Math.min(level || 0, 19) * 9;
+      tone(196, dur, "sine", 0.045, 0, top);
+      tone(294, dur, "triangle", 0.028, 0, top * 1.5);
+      var ticks = Math.floor(dur / 0.34);
+      for (var i = 1; i <= ticks; i++) {
+        tone(1174 + i * 90, 0.1, "sine", 0.022, i * 0.34);
+      }
+    },
+    // v29 성공 팡파레: 금빛 아르페지오 + 화음, 졸업이면 한 옥타브 더.
+    fanfare: function (level, graduated) {
+      [523.3, 659.3, 784, 1046.5].forEach(function (f, i) {
+        tone(f, 0.7, "triangle", 0.13, i * 0.09);
+        tone(f * 2, 0.34, "sine", 0.04, i * 0.09);
       });
+      [1046.5, 1318.5, 1568].forEach(function (f) {
+        tone(f, 0.9, "sine", 0.07, 0.38);
+      });
+      if (graduated || (level || 0) >= 15) {
+        [1568, 2093, 2637].forEach(function (f, i) {
+          tone(f, 0.8, "sine", 0.06, 0.55 + i * 0.11);
+        });
+      }
       SFX.meow(1.25);
+      setTimeout(function () { SFX.purr(); }, 420);
     },
-    // 삐짐: 낮게 투덜대는 소리
+    // 진화 성공: 팡파레 + 야옹 + 골골송
+    success: function (level, graduated) { SFX.fanfare(level, graduated); },
+    // 삐짐: 담백하게 내려앉는 하강음 + 연기 같은 숨소리
     maintain: function () {
-      tone(340, 0.22, "sawtooth", 0.05, 0, 240);
-      tone(260, 0.3, "sawtooth", 0.045, 0.2, 180);
+      tone(392, 0.26, "triangle", 0.07, 0, 329.6);
+      tone(329.6, 0.34, "triangle", 0.06, 0.24, 261.6);
+      tone(261.6, 0.5, "sine", 0.05, 0.52, 220);
+      noiseBurst(0.55, 0.035, "lowpass", 700, 0.1);
     },
-    // 가출: 문 여는 소리 + 멀어지는 야옹
+    // 가출: 문 삐걱 + 발소리가 멀어지고 하강음으로 여운
     destroy: function () {
-      noiseBurst(0.3, 0.12, "bandpass", 900);
-      tone(500, 0.35, "sine", 0.1, 0.05, 900);
+      noiseBurst(0.34, 0.1, "bandpass", 820);
+      tone(660, 0.5, "sine", 0.06, 0.05, 440);
+      tone(440, 0.7, "sine", 0.05, 0.5, 293.7);
+      for (var i = 0; i < 5; i++) {
+        noiseBurst(0.05, 0.07 - i * 0.012, "bandpass", 1500, 0.12 + i * 0.16);
+      }
       SFX.meow(0.9);
-      setTimeout(function () { SFX.meow(0.7); }, 320);
+      setTimeout(function () { SFX.meow(0.72); }, 460);
     },
     // 히든 개그: 슬라이드 휘슬
     gag: function () {
@@ -11737,82 +11984,202 @@ html:not([lang="ko"]) .safety-ko { display: none; }
   });
   renderSoundBtn();
 
-  /* ---------- 고양이 방 진화 연출 ----------
-   * 별빛를 들어 올렸다 내리치는 타격을 단계에 따라 1~3회 반복하고,
-   * 고진화에서는 짧은 정적 뒤 결과를 공개한다. */
+  /* ---------- v29 진화 긴장감 연출 ----------
+   * 확인(결제) → 화면이 어두워지고 고양이에 스포트라이트 → 별사탕 빛이
+   * 모이며 심장박동 → 결과를 바로 보여주지 않는 서스펜스 → 결과 공개.
+   * 서스펜스 동안 빛 색·음색은 결과와 무관하게 항상 같은 중립 톤이다.
+   * 결과 배너는 무대 하단, 카운트업 pill도 하단이라 얼굴을 가리지 않는다. */
   var enhancing = !!state.vrfPending;
   var reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var evoSequence = null;
+  var evoSkipRequested = false;
+  var evoRevealTimer = null;
+  var evoStageTimer = null;
 
-  function strikeOnce(power, hard) {
+  // 단계가 높을수록 뜸이 길어진다 (+0 약 0.7초 → +19 약 2.2초).
+  function suspenseMs(level) {
+    if (reducedMotion) return 140;
+    return Math.round(700 + Math.min(Math.max(level || 0, 0), 19) * 80);
+  }
+  function showEvoSkip(show) {
+    var btn = els["evo-skip"];
+    if (btn) btn.hidden = !show;
+  }
+  function hideEvoReveal() {
+    var el = els["evo-reveal"];
+    if (el) { el.className = "evo-reveal"; }
+    if (evoRevealTimer) { clearTimeout(evoRevealTimer); evoRevealTimer = null; }
+  }
+  function clearEvolutionStage() {
     var stage = els["forge-stage"];
-    // 별빛이 모이는 반짝임 + 골골송 (타격 대신 진화 에너지 충전)
-    setTimeout(function () {
-      spawnParticles("spark");
-      SFX.purr();
-      if (!reducedMotion) {
-        stage.classList.remove("shake-soft", "shake-hard");
-        void stage.offsetWidth;
-        stage.classList.add(hard ? "shake-hard" : "shake-soft");
-      }
-      stage.classList.add("furnace-hot");
-      setTimeout(function () { stage.classList.remove("furnace-hot"); }, 240);
-    }, reducedMotion ? 60 : 200);
+    stage.classList.remove("evo-active", "evo-suspense", "evo-pulse",
+      "evo-result-success", "evo-result-sulk", "evo-result-runaway",
+      "forging", "shake-soft", "shake-hard", "furnace-hot");
+    showEvoSkip(false);
+    hideEvoReveal();
+    if (evoStageTimer) { clearTimeout(evoStageTimer); evoStageTimer = null; }
+  }
+  // 도전 시작: 결제 확정 순간부터 어두워지고 스포트라이트가 켜진다.
+  function beginEvolutionCeremony(level) {
+    var stage = els["forge-stage"];
+    clearEvolutionStage();
+    evoSkipRequested = false;
+    stage.dataset.evoLevel = String(level || 0);
+    stage.classList.add("evo-active");
+    showEvoSkip(true);
+    if (!reducedMotion) SFX.heartbeat(3, 640);
+  }
+  function pulseRing() {
+    var stage = els["forge-stage"];
+    stage.classList.remove("evo-pulse");
+    void stage.offsetWidth;
+    stage.classList.add("evo-pulse");
   }
 
-  // 별사탕들이 방로 던져져 녹아드는 연출. 개수가 많을수록 풍성해진다.
+  // 별사탕 빛이 사방에서 고양이 쪽으로 모여든다 (중립 버터빛만 사용).
   function spawnStones(count) {
     var layer = els["forge-stones"];
     if (!layer) return;
     layer.innerHTML = "";
     if (reducedMotion) return;
-    for (var i = 0; i < count; i++) {
+    var n = Math.max(8, Math.min(count * 2, 34));
+    for (var i = 0; i < n; i++) {
       var span = document.createElement("span");
       span.className = "fx-stone";
-      span.textContent = "★";
-      span.style.left = 6 + Math.random() * 30 + "%";
-      span.style.top = 8 + Math.random() * 30 + "%";
-      span.style.setProperty("--tx", 90 + Math.random() * 140 + "px");
-      span.style.setProperty("--ty", 90 + Math.random() * 90 + "px");
-      span.style.animationDelay = (i * 0.035) + "s";
-      span.style.fontSize = 13 + Math.random() * 10 + "px";
+      span.textContent = i % 3 === 0 ? "✦" : "★";
+      var angle = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+      var dist = 120 + Math.random() * 90;
+      span.style.setProperty("--sx", Math.cos(angle) * dist + "px");
+      span.style.setProperty("--sy", Math.sin(angle) * dist * 0.78 + "px");
+      span.style.animationDelay = (i * 0.04) + "s";
+      span.style.fontSize = 11 + Math.random() * 11 + "px";
       layer.appendChild(span);
     }
-    setTimeout(function () { layer.innerHTML = ""; }, 1400);
+    setTimeout(function () { layer.innerHTML = ""; }, 1700);
   }
 
   function playForgeSequence(level, done) {
-    var strikes = reducedMotion ? 1 : (level >= 15 ? 3 : level >= 10 ? 2 : 1);
-    var interval = reducedMotion ? 220 : 560;
-    var suspense = reducedMotion ? 80 : (level >= 15 ? 520 : level >= 10 ? 380 : 140);
     var stage = els["forge-stage"];
+    if (!stage.classList.contains("evo-active")) beginEvolutionCeremony(level);
+    if (evoSkipRequested) { // VRF 대기 중에 스킵한 경우: 바로 결과로
+      showEvoSkip(false);
+      stage.classList.remove("evo-suspense", "forging");
+      cancelScheduledAudio();
+      done();
+      return;
+    }
+    var pulses = reducedMotion ? 1 : (level >= 15 ? 3 : level >= 10 ? 2 : 1);
+    var pulseGap = reducedMotion ? 160 : 430;
+    var chargeMs = reducedMotion ? 140 : 460 + Math.min(level, 19) * 9;
+    var holdMs = suspenseMs(level);
+    var seq = { timers: [], finished: false };
+    evoSequence = seq;
+    function later(fn, ms) { seq.timers.push(setTimeout(fn, ms)); }
+    seq.finish = function () {
+      if (seq.finished) return;
+      seq.finished = true;
+      seq.timers.forEach(clearTimeout);
+      if (evoSequence === seq) evoSequence = null;
+      cancelScheduledAudio(); // 긴장음·심장박동을 끊고 결과음으로 넘어간다
+      stage.classList.remove("forging", "evo-suspense", "evo-pulse",
+        "shake-soft", "shake-hard", "furnace-hot");
+      showEvoSkip(false);
+      done();
+    };
+    // 1) 충전: 별사탕 빛이 모이고 긴장음이 오른다
     stage.classList.add("forging");
-    // 1) 별사탕 투입: 필요한 개수만큼 방에 던져 녹인다
     var stoneCount = G.enhanceStoneCount(level);
     spawnStones(stoneCount);
     SFX.stones(stoneCount);
-    stage.classList.add("furnace-hot");
-    var stonePhase = reducedMotion ? 120 : 340 + Math.min(stoneCount, 20) * 16;
-    setTimeout(function () {
-      stage.classList.remove("furnace-hot");
-      SFX.furnace();
-      strikePhase();
-    }, stonePhase);
-    function strikePhase() {
-    var i = 0;
-    (function next() {
-      if (i < strikes) {
-        strikeOnce(0.85 + i * 0.18 + (level >= 15 ? 0.25 : 0), level >= 15);
-        i += 1;
-        setTimeout(next, interval);
-      } else {
-        setTimeout(function () {
+    SFX.tension(level, (chargeMs + pulses * pulseGap + holdMs) / 1000);
+    later(function () {
+      // 2) 빛 기둥 펄스: 단계가 높을수록 여러 번 조여 온다
+      var i = 0;
+      (function nextPulse() {
+        if (seq.finished) return;
+        if (i < pulses) {
+          pulseRing();
+          spawnParticles("spark");
+          if (!reducedMotion && level >= 10) {
+            stage.classList.remove("shake-soft", "shake-hard");
+            void stage.offsetWidth;
+            stage.classList.add(level >= 15 ? "shake-hard" : "shake-soft");
+          }
+          i += 1;
+          later(nextPulse, pulseGap);
+        } else {
+          // 3) 서스펜스: 빛이 가늘어지고 심장박동이 빨라지는 정적.
+          //    색·음색은 결과와 무관하게 동일하다.
           stage.classList.remove("forging", "shake-soft", "shake-hard");
-          done();
-        }, suspense);
-      }
-    })();
+          stage.classList.add("evo-suspense");
+          if (!reducedMotion) {
+            SFX.heartbeat(Math.max(2, Math.round(holdMs / 460)),
+              470 - Math.min(level, 19) * 6);
+          }
+          later(seq.finish, holdMs);
+        }
+      })();
+    }, chargeMs);
+  }
+
+  // 스킵: 연출만 건너뛴다. 결제·결과 결정은 이미 끝난 상태라
+  // 중복 결제나 결과 변경은 없다.
+  if (els["evo-skip"]) {
+    els["evo-skip"].addEventListener("click", function () {
+      if (evoSequence) evoSequence.finish();
+      else if (enhancing) { evoSkipRequested = true; showEvoSkip(false); }
+    });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (evoSequence) evoSequence.finish();
+    else if (enhancing && els["evo-skip"] && !els["evo-skip"].hidden) {
+      evoSkipRequested = true; showEvoSkip(false);
     }
+  });
+
+  // 결과 공개 연출. 성공은 하단 pill에서 단계 카운트업 + 칭호/졸업,
+  // 삐짐은 담백하게, 가출은 문 쪽 빛과 발자국 여운만 남긴다.
+  function showEvolutionReveal(kind, fromLevel, toLevel, graduated) {
+    var stage = els["forge-stage"];
+    stage.classList.remove("evo-suspense", "evo-pulse");
+    stage.classList.add("evo-result-" + kind);
+    if (evoStageTimer) clearTimeout(evoStageTimer);
+    evoStageTimer = setTimeout(clearEvolutionStage,
+      kind === "runaway" ? 3200 : 3000);
+    if (kind !== "success") { hideEvoReveal(); return; }
+    var el = els["evo-reveal"];
+    if (!el) return;
+    var title = graduated
+      ? t("GRADUATED", "졸업")
+      : langPart(G.evolutionTitle(toLevel));
+    el.className = "evo-reveal show" + (graduated ? " is-graduation" : "");
+    el.innerHTML =
+      '<span class="evo-reveal-from">+' + fromLevel + "</span>" +
+      '<span class="evo-reveal-arrow" aria-hidden="true">→</span>' +
+      '<span class="evo-reveal-to">+' + (reducedMotion ? toLevel : fromLevel) + "</span>" +
+      '<span class="evo-reveal-title">' + esc(title) + "</span>";
+    if (!reducedMotion && toLevel > fromLevel) {
+      var toEl = el.querySelector(".evo-reveal-to");
+      setTimeout(function () {
+        if (!toEl) return;
+        toEl.textContent = "+" + toLevel;
+        toEl.classList.add("pop");
+        tone(1568, 0.22, "sine", 0.06);
+      }, 380);
+    }
+    if (evoRevealTimer) clearTimeout(evoRevealTimer);
+    evoRevealTimer = setTimeout(hideEvoReveal, graduated ? 3200 : 2600);
+  }
+  // 결과 연출이 끝날 때까지 입력 잠금을 유지해 연타 중복 결제를 막는다.
+  function releaseEvolutionLock(delayMs, focusMint) {
+    setTimeout(function () {
+      enhancing = false;
+      els["forge-crack"].classList.remove("show");
+      render();
+      if (focusMint && els["mint-btn"]) els["mint-btn"].focus();
+    }, reducedMotion ? Math.min(delayMs, 500) : delayMs);
   }
 
 
@@ -12286,6 +12653,7 @@ html:not([lang="ko"]) .safety-ko { display: none; }
       Math.round(((state.stats.spentUsd || 0) - refundUsd) * 100) / 100);
     state.vrfPending = null;
     enhancing = false;
+    clearEvolutionStage();
     setResult(t("Timeout refund simulated. On-chain, refund is possible only after expiry and only if the VRF result was never fulfilled.",
       "타임아웃 환불을 시뮬레이션했어요. 온체인에서는 만료 후, 이행되지 않은 요청만 환불돼요."), "warn");
     render();
@@ -12379,13 +12747,16 @@ html:not([lang="ko"]) .safety-ko { display: none; }
     state.stats.spentUsd = Math.round(((state.stats.spentUsd || 0) + costUsd) * 100) / 100;
     enhancing = true;
     els["forge-crack"].classList.remove("show");
-    setResult("별사탕 " + G.starCandyCount(sword.level) + "개를 먹는 중… 냠냠 " +
-      voiceLine(sword, VOICE ? VOICE.beforeEvolveCategory(sword.level) : "idle"), "");
+    var beforeVoice = voiceLine(sword,
+      VOICE ? VOICE.beforeEvolveCategory(sword.level) : "idle");
+    setResult(t("Eating " + G.starCandyCount(sword.level) + " Star Candies… nom nom",
+      "별사탕 " + G.starCandyCount(sword.level) + "개를 먹는 중… 냠냠"), "");
     render();
+    beginEvolutionCeremony(sword.level);
 
     startSimulatedVrf("evolution", function () {
     playForgeSequence(sword.level, function () {
-      enhancing = false;
+      // enhancing 잠금은 결과 연출이 끝날 때까지 유지한다(연타 방지).
       sword.enhanceSpentUsd = Math.round(((sword.enhanceSpentUsd || 0) + costUsd) * 100) / 100;
       var outcome = G.rollEnhancement(sword.level, Math.random() * 100, sword.rarity);
       var result = G.applyEnhancement(sword, outcome, Date.now());
@@ -12394,6 +12765,8 @@ html:not([lang="ko"]) .safety-ko { display: none; }
         state.stats.spentUsd = Math.max(0, Math.round(((state.stats.spentUsd || 0) - costUsd) * 100) / 100);
         setResult(t("Evolution could not be applied. The escrow was refunded.",
           "진화를 적용할 수 없어 에스크로를 반환했어요."), "warn");
+        clearEvolutionStage();
+        enhancing = false;
         render();
         return;
       }
@@ -12439,19 +12812,22 @@ html:not([lang="ko"]) .safety-ko { display: none; }
         });
         if (state.destroyedRecords.length > 10) state.destroyedRecords.length = 10;
         state.sword = null;
-        setResult("가출! +" + sword.level + " " + displayCatName(sword) +
-          "이(가) 문 밖으로 달려나갔어요. " + voiceLine(sword, "runaway"), "bad");
+        setResult(t("Ran away! +" + sword.level + " " + displayCatName(sword) +
+            " slipped out the door… ",
+            "가출! +" + sword.level + " " + displayCatName(sword) +
+            "이(가) 문 밖으로 달려나갔어요… ") +
+          voiceLine(sword, "runaway"), "bad");
         addLog("가출: +" + sword.level + " " + sword.name);
         render();
         els["forge-sword"].innerHTML = destroyedSvg;
         els["forge-empty"].style.display = "none";
         els["forge-crack"].classList.add("show");
+        showEvolutionReveal("runaway", sword.level, sword.level, false);
         animateForge("anim-destroy");
         spawnParticles("destroy", sword);
         stageFlash("destroy");
         SFX.destroy();
-        setTimeout(function () { els["forge-crack"].classList.remove("show"); }, 1100);
-        els["mint-btn"].focus();
+        releaseEvolutionLock(2000, true);
         return;
       }
 
@@ -12474,30 +12850,42 @@ html:not([lang="ko"]) .safety-ko { display: none; }
           (sword.currentSulkStreak || 0) >= 2 ? "sulkRecover"
             : VOICE ? VOICE.successCategory(result.sword.level) : "idle");
         setResult(justGraduated
-          ? t("GRADUATED! +14 → +15 · external marketplace eligibility unlocked · ",
-              "졸업 성공! +14 → +15 · 외부 마켓 거래 자격 해금 · ") +
-            displayCatName(sword) + " · " + ceremony.message
+          ? t("GRADUATED! +14 → +15 · external marketplace unlocked",
+              "졸업 성공! +14 → +15 · 외부 마켓 자격 해금")
           : t("Evolve success! +", "진화 성공! +") + sword.level + " → +" + result.sword.level + " " +
-            displayCatName(sword) + " · " + successVoice, "ok");
+            displayCatName(sword), "ok");
         addLog("진화 성공: " + sword.name + " +" + sword.level + " → +" + result.sword.level +
           (justGraduated ? " · 졸업" : ""));
         render(); animateForge("anim-success"); spawnParticles("success", result.sword); stageFlash("success");
         showPillar(result.sword.rarity === "god" ? "god"
           : result.sword.rarity === "hidden" ? "hidden" : "success");
-        SFX.success();
+        setVoiceBubble(result.sword,
+          justGraduated ? ceremony.message + " " + successVoice : successVoice);
+        showEvolutionReveal("success", sword.level, result.sword.level, justGraduated);
+        SFX.success(result.sword.level, justGraduated);
+        releaseEvolutionLock(justGraduated ? 1900 : 1500, false);
         if (isMilestoneLevel(result.sword.level) || isSpecialCat(result.sword)) {
-          setTimeout(function () { openShareCard(result.sword); },
-            reducedMotion ? 80 : 950);
+          setTimeout(function () {
+            if (!enhancing) openShareCard(result.sword);
+          }, reducedMotion ? 80 : 1750);
         }
       } else { // 삐짐
-        setResult("삐짐 · +" + sword.level + " 그대로예요 · " +
-          voiceLine(result.sword, result.sword.currentSulkStreak >= 2 ? "sulkStreak" : "sulk"), "warn");
+        var sulkVoice = voiceLine(result.sword,
+          result.sword.currentSulkStreak >= 2 ? "sulkStreak" : "sulk");
+        setResult(t("Sulk · +" + sword.level + " stays as is",
+          "삐짐 · +" + sword.level + " 그대로예요"), "warn");
         addLog("진화 삐짐: +" + sword.level + " " + sword.name);
         render(); animateForge("anim-maintain"); spawnParticles("maintain", result.sword);
+        setVoiceBubble(result.sword, sulkVoice);
+        showEvolutionReveal("sulk", sword.level, sword.level, false);
         SFX.maintain();
+        releaseEvolutionLock(1300, false);
       }
     });
     }, { usd: costUsd, sol: costSol, catId: sword.id, level: sword.level });
+    setResult(t("Eating " + G.starCandyCount(sword.level) + " Star Candies… nom nom",
+      "별사탕 " + G.starCandyCount(sword.level) + "개를 먹는 중… 냠냠"), "");
+    setVoiceBubble(sword, beforeVoice);
   }
   els["enhance-btn"].addEventListener("click", function () { handleEnhance(false); });
 
